@@ -35,6 +35,9 @@ http_client = httpx.AsyncClient(
 
 # State Management
 pdf_sessions = {}
+# Restricted URL Detection (TikTok and Facebook only)
+TIKTOK_FB_REGEX = r'(https?://(?:www\.)?(?:tiktok\.com|vt\.tiktok\.com|facebook\.com|fb\.watch|fb\.com)/[^\s]+)'
+# General URL regex for the /mp3 command (which might still be used for YouTube)
 GENERAL_URL_REGEX = r'(https?://[^\s]+)'
 
 
@@ -62,14 +65,14 @@ def get_khqr_path():
 # 3. BOT HANDLERS
 async def start_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
     welcome_text = (
-        "🤖 **SmartUtility v2.8 (YouTube Optimized)**\n\n"
+        "🤖 **SmartUtility v2.8 (TikTok & FB Edition)**\n\n"
         "1️⃣ **Currency**: Send any number to convert CNY.\n"
         "2️⃣ **Rates**: `/rate` for live exchange rates.\n"
         "3️⃣ **KHQR**: `/[name]` (e.g., `/viseth`) for QR.\n"
         "4️⃣ **QR Maker**: `/qr [text]` to create a new QR.\n"
         "5️⃣ **Audio**: `/mp3 [link]` to download audio only.\n"
         "6️⃣ **Images to PDF**: `/pdf` to start session.\n"
-        "7️⃣ **Auto-DL**: Paste a link (YouTube, Shorts, TikTok, FB, etc.)!"
+        "7️⃣ **Auto-DL**: Paste a **TikTok** or **Facebook** link for auto-download!"
     )
     await update.message.reply_text(welcome_text, parse_mode=ParseMode.MARKDOWN)
 
@@ -91,8 +94,6 @@ async def process_media_download(update: Update, url: str, audio_only: bool = Fa
         'noplaylist': True,
         'geo_bypass': True,
         'user_agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-        'referer': 'https://www.youtube.com/',
-        # 'cookiefile': 'cookies.txt', # Uncomment if you upload a cookies.txt to your repo
     }
 
     if audio_only:
@@ -138,13 +139,7 @@ async def process_media_download(update: Update, url: str, audio_only: bool = Fa
         logger.error(f"DL Error: {e}")
         if not success:
             try:
-                if "403" in str(e):
-                    await status.edit_text("❌ YouTube blocked (403). For high quality, a cookies.txt is often needed.")
-                elif "Sign in to confirm" in str(e):
-                    await status.edit_text("❌ Bot detected. Higher quality links often require a cookies.txt.")
-                else:
-                    await status.edit_text(
-                        "❌ Failed. Note: Vercel cannot merge streams (No FFmpeg), so we are limited to pre-merged files.")
+                await status.edit_text("❌ Failed. Media may be too large, private, or timed out on Vercel.")
             except:
                 pass
     finally:
@@ -261,7 +256,8 @@ async def pdf_done(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 async def auto_dl_wrapper(update: Update, context: ContextTypes.DEFAULT_TYPE):
     if update.message.text.startswith('/'): return
-    links = re.findall(GENERAL_URL_REGEX, update.message.text)
+    # Only auto-download if link matches TikTok or Facebook
+    links = re.findall(TIKTOK_FB_REGEX, update.message.text)
     if links: await process_media_download(update, links[0])
 
 
@@ -279,7 +275,7 @@ application.add_handler(CommandHandler("done", pdf_done))
 application.add_handler(MessageHandler(filters.PHOTO, photo_handler))
 application.add_handler(MessageHandler(filters.Regex(r'^\/?\d+(?:\.\d+)?(?:@[\w_]+)?$'), exchange_handler))
 application.add_handler(MessageHandler(filters.Regex(r'^\/[a-zA-Z0-9_\-]+(?:@[\w_]+)?$'), khqr_handler))
-application.add_handler(MessageHandler(filters.Regex(GENERAL_URL_REGEX), auto_dl_wrapper))
+application.add_handler(MessageHandler(filters.Regex(TIKTOK_FB_REGEX), auto_dl_wrapper))
 
 
 @app.post("/")

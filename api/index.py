@@ -30,7 +30,7 @@ TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
 http_client = httpx.AsyncClient(
     timeout=httpx.Timeout(15.0, connect=5.0),
     limits=httpx.Limits(max_connections=20, max_keepalive_connections=10),
-    headers={"User-Agent": "SmartUtilityBot/2.7"}
+    headers={"User-Agent": "SmartUtilityBot/2.8"}
 )
 
 # State Management
@@ -62,40 +62,43 @@ def get_khqr_path():
 # 3. BOT HANDLERS
 async def start_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
     welcome_text = (
-        "🤖 **SmartUtility v2.7 (Stable & Fast)**\n\n"
+        "🤖 **SmartUtility v2.8 (YouTube Optimized)**\n\n"
         "1️⃣ **Currency**: Send any number to convert CNY.\n"
         "2️⃣ **Rates**: `/rate` for live exchange rates.\n"
         "3️⃣ **KHQR**: `/[name]` (e.g., `/viseth`) for QR.\n"
         "4️⃣ **QR Maker**: `/qr [text]` to create a new QR.\n"
         "5️⃣ **Audio**: `/mp3 [link]` to download audio only.\n"
         "6️⃣ **Images to PDF**: `/pdf` to start session.\n"
-        "7️⃣ **Auto-DL**: Just paste a link for Video/Photo!"
+        "7️⃣ **Auto-DL**: Paste a link (YouTube, Shorts, TikTok, FB, etc.)!"
     )
     await update.message.reply_text(welcome_text, parse_mode=ParseMode.MARKDOWN)
 
 
 async def process_media_download(update: Update, url: str, audio_only: bool = False):
-    """Universal downloader logic using yt-dlp."""
+    """Universal downloader logic using yt-dlp with optimized YouTube support."""
     label = "audio" if audio_only else "media"
     status = await update.message.reply_text(f"⏳ Processing {label}... please wait.")
     file_path = None
     success = False
 
-    # yt-dlp options
+    # Optimized yt-dlp options for YouTube + Vercel (No FFmpeg)
     ydl_opts = {
         'outtmpl': '/tmp/%(title).50s.%(ext)s',
         'max_filesize': 50 * 1024 * 1024,
         'quiet': True,
         'no_warnings': True,
         'nocheckcertificate': True,
-        'user_agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36',
+        'noplaylist': True,
+        'geo_bypass': True,
+        'user_agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+        'referer': 'https://www.youtube.com/',
     }
 
     if audio_only:
-        # Vercel doesn't have FFmpeg. We download best audio directly (m4a/webm)
-        # Telegram supports m4a perfectly as audio.
+        # Prefer m4a as it's native and requires no merging
         ydl_opts.update({'format': 'bestaudio[ext=m4a]/bestaudio/best'})
     else:
+        # Prioritize single-file mp4 to avoid merging requirements
         ydl_opts.update({'format': 'best[ext=mp4]/best'})
 
     try:
@@ -121,18 +124,23 @@ async def process_media_download(update: Update, url: str, audio_only: bool = Fa
                 else:
                     await update.message.reply_video(video=f, caption=f"✅ Done!\n🔗 {url}")
 
-            # MARK SUCCESS BEFORE CLEANUP
             success = True
             try:
                 await status.delete()
             except:
-                pass  # Already deleted or timed out
+                pass
 
     except Exception as e:
         logger.error(f"DL Error: {e}")
         if not success:
             try:
-                await status.edit_text("❌ Failed. Media may be too large, private, or timed out on Vercel.")
+                # Specific error handling for YouTube's recent anti-bot measures
+                if "403" in str(e):
+                    await status.edit_text("❌ YouTube blocked this request (403 Forbidden). Try again later.")
+                elif "Sign in to confirm you're not a bot" in str(e):
+                    await status.edit_text("❌ YouTube anti-bot triggered. This link is currently unavailable.")
+                else:
+                    await status.edit_text("❌ Failed. Media may be too large, private, or timed out on Vercel.")
             except:
                 pass
     finally:
@@ -248,7 +256,6 @@ async def pdf_done(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 
 async def auto_dl_wrapper(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    # Only auto-dl if it's NOT a command message
     if update.message.text.startswith('/'): return
     links = re.findall(GENERAL_URL_REGEX, update.message.text)
     if links: await process_media_download(update, links[0])

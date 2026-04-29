@@ -36,7 +36,9 @@ http_client = httpx.AsyncClient(
 
 # State Management
 pdf_sessions = {}
-SOCIAL_MEDIA_REGEX = r'(https?://(?:www\.)?(?:youtube\.com|youtu\.be|tiktok\.com|facebook\.com|fb\.watch|instagram\.com|reels)/[^\s]+)'
+
+# Broad URL Detection (Matches any http/https link)
+GENERAL_URL_REGEX = r'(https?://[^\s]+)'
 
 
 # 2. HELPER FUNCTIONS
@@ -70,45 +72,62 @@ def get_khqr_path():
 # 3. BOT HANDLERS
 async def start_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
     welcome_text = (
-        "🤖 **SmartUtility v2.0 (Vercel Edition)**\n\n"
+        "🤖 **SmartUtility v2.5 (Ultimate Edition)**\n\n"
         "1️⃣ **Currency**: Send any number (e.g., `500`) to convert CNY.\n"
         "2️⃣ **Rates**: `/rate` for live exchange rates.\n"
         "3️⃣ **KHQR**: `/[name]` (e.g., `/viseth`) to get a saved QR.\n"
         "4️⃣ **QR Maker**: `/qr [text/link]` to create a new QR.\n"
         "5️⃣ **Water**: `/water` to pick someone for a refill.\n"
         "6️⃣ **Images to PDF**: `/pdf` to start, then `/done` to finish.\n"
-        "7️⃣ **Video**: Paste a YouTube/TikTok/FB link for auto-download!"
+        "7️⃣ **Any Video/Photo**: Just paste the link! Supports 1000+ sites."
     )
     await update.message.reply_text(welcome_text, parse_mode=ParseMode.MARKDOWN)
 
 
 async def process_video_download(update: Update, url: str):
-    status = await update.message.reply_text("⏳ Processing link... please wait.")
+    """Universal downloader logic using yt-dlp."""
+    status = await update.message.reply_text("⏳ Detecting media... please wait.")
     file_path = None
     success = False
+
     ydl_opts = {
         'format': 'best[ext=mp4]/best',
-        'outtmpl': '/tmp/%(title).50s.%(ext)s',  # Write to /tmp for Vercel
-        'max_filesize': 45 * 1024 * 1024,  # Vercel limit
+        'outtmpl': '/tmp/%(title).50s.%(ext)s',
+        'max_filesize': 45 * 1024 * 1024,  # Vercel limit safety
         'quiet': True,
         'no_warnings': True,
+        'nocheckcertificate': True,
     }
+
     try:
         def download_sync():
             with yt_dlp.YoutubeDL(ydl_opts) as ydl:
                 info = ydl.extract_info(url, download=True)
-                return ydl.prepare_filename(info)
+                return ydl.prepare_filename(info), info.get('ext', '').lower()
 
-        file_path = await asyncio.get_event_loop().run_in_executor(None, download_sync)
+        file_path, extension = await asyncio.get_event_loop().run_in_executor(None, download_sync)
+
         if file_path and os.path.exists(file_path):
-            with open(file_path, 'rb') as video:
-                await update.message.reply_video(video=video, caption=f"✅ Done!\n🔗 {url}")
+            with open(file_path, 'rb') as f:
+                # Handle images vs videos
+                if extension in ['jpg', 'jpeg', 'png', 'webp']:
+                    await update.message.reply_photo(photo=f, caption=f"📸 Done!\n🔗 {url}")
+                elif extension == 'gif':
+                    await update.message.reply_animation(animation=f, caption=f"🎞️ Done!\n🔗 {url}")
+                else:
+                    await update.message.reply_video(video=f, caption=f"✅ Done!\n🔗 {url}")
+
             success = True
             await status.delete()
     except Exception as e:
-        logger.error(f"DL Error: {e}")
+        logger.error(f"Universal DL Error for {url}: {e}")
         if not success:
-            await status.edit_text("❌ Error: Video too large for Vercel or private.")
+            # If it's just a regular link that isn't a video/photo, we don't want to spam errors.
+            # But since the user specifically requested "any supported", we'll notify them.
+            try:
+                await status.edit_text("❌ Media not found or unsupported format/size (>45MB).")
+            except:
+                pass
     finally:
         if file_path and os.path.exists(file_path):
             try:
@@ -167,7 +186,6 @@ async def water_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 
 async def exchange_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    # Strip username if called in groups (e.g., /22@botname -> 22)
     text = update.message.text.split('@')[0].replace('/', '').strip()
     try:
         amount = float(text)
@@ -184,7 +202,6 @@ async def exchange_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 
 async def khqr_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    # Strip username if called in groups (e.g., /pien@botname -> pien)
     name = update.message.text.split('@')[0].replace('/', '').lower().strip()
     path = get_khqr_path()
     for ext in ['.jpg', '.png', '.jpeg']:
@@ -232,8 +249,7 @@ async def pdf_done(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 
 async def auto_dl_wrapper(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    """Wrapper to handle async download logic correctly."""
-    links = re.findall(SOCIAL_MEDIA_REGEX, update.message.text)
+    links = re.findall(GENERAL_URL_REGEX, update.message.text)
     if links:
         await process_video_download(update, links[0])
 
@@ -251,13 +267,10 @@ application.add_handler(CommandHandler("pdf", pdf_start))
 application.add_handler(CommandHandler("done", pdf_done))
 application.add_handler(MessageHandler(filters.PHOTO, photo_handler))
 
-# Handlers modified to support @bot_username mentions
-# 1. Exchange Handler (Numbers/Price)
+# Order matters: Specific patterns first, general URL last
 application.add_handler(MessageHandler(filters.Regex(r'^\/?\d+(?:\.\d+)?(?:@[\w_]+)?$'), exchange_handler))
-# 2. KHQR Handler (Slash commands for names - now including numbers)
 application.add_handler(MessageHandler(filters.Regex(r'^\/[a-zA-Z0-9_\-]+(?:@[\w_]+)?$'), khqr_handler))
-# 3. Auto Video Download
-application.add_handler(MessageHandler(filters.Regex(SOCIAL_MEDIA_REGEX), auto_dl_wrapper))
+application.add_handler(MessageHandler(filters.Regex(GENERAL_URL_REGEX), auto_dl_wrapper))
 
 
 @app.post("/")
@@ -272,7 +285,6 @@ async def webhook(request: Request):
 @app.get("/favicon.ico")
 @app.get("/favicon.png")
 async def favicon():
-    """Stop 404 logs for favicon requests."""
     return Response(status_code=204)
 
 

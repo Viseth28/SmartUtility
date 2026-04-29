@@ -36,8 +36,6 @@ http_client = httpx.AsyncClient(
 
 # State Management
 pdf_sessions = {}
-
-# Broad URL Detection (Matches any http/https link)
 GENERAL_URL_REGEX = r'(https?://[^\s]+)'
 
 
@@ -56,95 +54,109 @@ def get_khqr_path():
     """Vercel-specific pathing to find the KHQR folder."""
     base_dir = os.getcwd()
     script_dir = os.path.dirname(os.path.abspath(__file__))
-
-    paths = [
-        os.path.join(base_dir, "KHQR"),
-        os.path.join(script_dir, "KHQR"),
-        os.path.join(os.path.dirname(script_dir), "KHQR")
-    ]
-
+    paths = [os.path.join(base_dir, "KHQR"), os.path.join(script_dir, "KHQR")]
     for p in paths:
-        if os.path.exists(p):
-            return p
+        if os.path.exists(p): return p
     return paths[0]
 
 
 # 3. BOT HANDLERS
 async def start_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
     welcome_text = (
-        "🤖 **SmartUtility v2.5 (Ultimate Edition)**\n\n"
-        "1️⃣ **Currency**: Send any number (e.g., `500`) to convert CNY.\n"
+        "🤖 **SmartUtility v2.6 (Audio Update)**\n\n"
+        "1️⃣ **Currency**: Send any number to convert CNY.\n"
         "2️⃣ **Rates**: `/rate` for live exchange rates.\n"
-        "3️⃣ **KHQR**: `/[name]` (e.g., `/viseth`) to get a saved QR.\n"
-        "4️⃣ **QR Maker**: `/qr [text/link]` to create a new QR.\n"
-        "5️⃣ **Water**: `/water` to pick someone for a refill.\n"
-        "6️⃣ **Images to PDF**: `/pdf` to start, then `/done` to finish.\n"
-        "7️⃣ **Any Video/Photo**: Just paste the link! Supports IG, TikTok, FB, etc."
+        "3️⃣ **KHQR**: `/[name]` (e.g., `/viseth`) for QR.\n"
+        "4️⃣ **QR Maker**: `/qr [text]` to create a new QR.\n"
+        "5️⃣ **MP3**: `/mp3 [link]` to download audio only.\n"
+        "6️⃣ **Images to PDF**: `/pdf` to start session.\n"
+        "7️⃣ **Video/Photo**: Just paste the link for auto-download!"
     )
     await update.message.reply_text(welcome_text, parse_mode=ParseMode.MARKDOWN)
 
 
-async def process_video_download(update: Update, url: str):
-    """Universal downloader logic using yt-dlp with improved Instagram photo support."""
-    status = await update.message.reply_text("⏳ Detecting media... please wait.")
+async def process_media_download(update: Update, url: str, audio_only: bool = False):
+    """Universal downloader logic using yt-dlp."""
+    label = "audio" if audio_only else "media"
+    status = await update.message.reply_text(f"⏳ Processing {label}... please wait.")
     file_path = None
     success = False
 
-    # Relaxed format for better image/diverse media support
+    # yt-dlp options
     ydl_opts = {
-        'format': 'best',
         'outtmpl': '/tmp/%(title).50s.%(ext)s',
-        'max_filesize': 45 * 1024 * 1024,
+        'max_filesize': 50 * 1024 * 1024,
         'quiet': True,
         'no_warnings': True,
         'nocheckcertificate': True,
         'user_agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36',
-        'referer': 'https://www.instagram.com/',
     }
+
+    if audio_only:
+        ydl_opts.update({
+            'format': 'bestaudio/best',
+            'postprocessors': [{
+                'key': 'FFmpegExtractAudio',
+                'preferredcodec': 'mp3',
+                'preferredquality': '192',
+            }],
+        })
+    else:
+        ydl_opts.update({'format': 'best'})
 
     try:
         def download_sync():
             with yt_dlp.YoutubeDL(ydl_opts) as ydl:
-                # Use download=True to actually fetch the file
                 info = ydl.extract_info(url, download=True)
+                if 'entries' in info: info = info['entries'][0]
+                actual_path = ydl.prepare_filename(info)
+                # If converted to mp3, the extension in the path needs to be updated
+                if audio_only:
+                    actual_path = os.path.splitext(actual_path)[0] + ".mp3"
+                return actual_path, info.get('ext', '').lower()
 
-                # Check if it's a playlist/multi-post (Instagram Carousel)
-                if 'entries' in info:
-                    # For Vercel/Simple Bot, we just take the first entry to avoid timeout
-                    info = info['entries'][0]
-
-                return ydl.prepare_filename(info), info.get('ext', '').lower()
-
-        file_path, extension = await asyncio.get_event_loop().run_in_executor(None, download_sync)
+        file_path, ext = await asyncio.get_event_loop().run_in_executor(None, download_sync)
 
         if file_path and os.path.exists(file_path):
+            size_mb = os.path.getsize(file_path) / (1024 * 1024)
+            if size_mb > 50:
+                os.remove(file_path)
+                return await status.edit_text(f"⚠️ {label.capitalize()} is {size_mb:.1f}MB. (Limit: 50MB)")
+
             with open(file_path, 'rb') as f:
-                if extension in ['jpg', 'jpeg', 'png', 'webp']:
+                if audio_only:
+                    await update.message.reply_audio(audio=f, caption=f"🎵 Audio Extracted\n🔗 {url}")
+                elif ext in ['jpg', 'jpeg', 'png', 'webp']:
                     await update.message.reply_photo(photo=f, caption=f"📸 Done!\n🔗 {url}")
-                elif extension == 'gif':
-                    await update.message.reply_animation(animation=f, caption=f"🎞️ Done!\n🔗 {url}")
                 else:
                     await update.message.reply_video(video=f, caption=f"✅ Done!\n🔗 {url}")
 
             success = True
             await status.delete()
     except Exception as e:
-        logger.error(f"Universal DL Error for {url}: {e}")
+        logger.error(f"DL Error: {e}")
         if not success:
-            try:
-                # Common issue with IG is age-gate or login requirement
-                if "login" in str(e).lower():
-                    await status.edit_text("❌ This Instagram link requires login. Try a public post.")
-                else:
-                    await status.edit_text("❌ Media not found or unsupported format/size (>45MB).")
-            except:
-                pass
+            await status.edit_text("❌ Failed. Media may be too large, private, or timed out.")
     finally:
         if file_path and os.path.exists(file_path):
             try:
                 os.remove(file_path)
             except:
                 pass
+
+
+async def mp3_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    url = " ".join(context.args)
+    if not url:
+        # Fallback: check if the command was used as a reply to a link
+        if update.message.reply_to_message and update.message.reply_to_message.text:
+            links = re.findall(GENERAL_URL_REGEX, update.message.reply_to_message.text)
+            if links: url = links[0]
+
+    if not url:
+        return await update.message.reply_text("⚠️ Usage: `/mp3 [link]` or reply to a link with /mp3")
+
+    await process_media_download(update, url, audio_only=True)
 
 
 async def rate_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
@@ -156,44 +168,23 @@ async def rate_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 async def qr_gen_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
     text = " ".join(context.args)
-    if not text:
-        return await update.message.reply_text("⚠️ Usage: `/qr [text/link]`")
-
-    status = await update.message.reply_text("⏳ Generating QR Code...")
-    try:
-        qr = qrcode.QRCode(version=1, box_size=10, border=5)
-        qr.add_data(text)
-        qr.make(fit=True)
-
-        img = qr.make_image(fill_color="black", back_color="white")
-        buf = io.BytesIO()
-        img.save(buf, format='PNG')
-        buf.seek(0)
-
-        await update.message.reply_photo(photo=buf, caption=f"✅ QR for: {text}")
-        await status.delete()
-    except Exception as e:
-        logger.error(f"QR Error: {e}")
-        await status.edit_text("❌ Error generating QR.")
+    if not text: return await update.message.reply_text("⚠️ Usage: `/qr [text]`")
+    status = await update.message.reply_text("⏳ Generating...")
+    qr = qrcode.make(text)
+    buf = io.BytesIO()
+    qr.save(buf, format='PNG')
+    buf.seek(0)
+    await update.message.reply_photo(photo=buf, caption=f"✅ QR for: {text}")
+    await status.delete()
 
 
 async def water_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    khqr_path = get_khqr_path()
-    if not os.path.exists(khqr_path):
-        return await update.message.reply_text("❌ KHQR folder missing.")
-
-    files = [f for f in os.listdir(khqr_path) if f.lower().endswith(('.png', '.jpg', '.jpeg'))]
-    if not files:
-        return await update.message.reply_text("❌ No images in /KHQR.")
-
-    winner_name = os.path.splitext(random.choice(files))[0].upper()
-    messages = [
-        f"💧 អស់ទឹកហើយ លើកទឹកផង *{winner_name}*",
-        f"🚰 លើកទឹកមួយ ប្រយ័ត្នខូចម៉ាស៊ីន *{winner_name}*",
-        f"🌊 ស្រេកទឹកណាស់ *{winner_name}* លើកទឹកមួយមក!",
-        f"🏃‍♂️💨 Admin ឃ្លានទឹក! *{winner_name}* ប្រញាប់លើកទឹកបន្តិចមក"
-    ]
-    await update.message.reply_text(random.choice(messages), parse_mode=ParseMode.MARKDOWN)
+    path = get_khqr_path()
+    if not os.path.exists(path): return
+    files = [f for f in os.listdir(path) if f.lower().endswith(('.png', '.jpg', '.jpeg'))]
+    if not files: return
+    winner = os.path.splitext(random.choice(files))[0].upper()
+    await update.message.reply_text(f"💧 លើកទឹកមួយបង *{winner}*!", parse_mode=ParseMode.MARKDOWN)
 
 
 async def exchange_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
@@ -203,10 +194,8 @@ async def exchange_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
         rates = await get_rates()
         if not rates: return
         usd, khr = amount * rates['USD'], amount * rates['KHR']
-        amount_pdd = amount * 1.03
-        usd_pdd, khr_pdd = amount_pdd * rates['USD'], amount_pdd * rates['KHR']
         msg = (f"🇨🇳 {amount} *CNY* :\n🇺🇸 ${usd:.2f}\n🇰🇭 {khr:,.0f} ៛\n\n"
-               f"+3% on PDD\n🇺🇸 ${usd_pdd:.2f}\n🇰🇭 {khr_pdd:,.0f} ៛")
+               f"+3% on PDD\n🇺🇸 ${(amount * 1.03) * rates['USD']:.2f}\n🇰🇭 {(amount * 1.03) * rates['KHR']:,.0f} ៛")
         await update.message.reply_text(msg, parse_mode=ParseMode.MARKDOWN)
     except:
         pass
@@ -237,8 +226,7 @@ async def photo_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 async def pdf_done(update: Update, context: ContextTypes.DEFAULT_TYPE):
     uid = update.effective_user.id
-    if uid not in pdf_sessions or not pdf_sessions[uid]:
-        return await update.message.reply_text("⚠️ No photos.")
+    if uid not in pdf_sessions or not pdf_sessions[uid]: return
     status = await update.message.reply_text("⏳ Processing...")
     output = io.BytesIO()
     c = canvas.Canvas(output)
@@ -254,31 +242,28 @@ async def pdf_done(update: Update, context: ContextTypes.DEFAULT_TYPE):
         await update.message.reply_document(document=output, filename="Converted.pdf")
         pdf_sessions.pop(uid)
     except:
-        await update.message.reply_text("❌ PDF Error.")
+        pass
     finally:
         await status.delete()
 
 
 async def auto_dl_wrapper(update: Update, context: ContextTypes.DEFAULT_TYPE):
     links = re.findall(GENERAL_URL_REGEX, update.message.text)
-    if links:
-        await process_video_download(update, links[0])
+    if links: await process_media_download(update, links[0])
 
 
-# --- FastAPI & Webhook Setup ---
+# --- FastAPI & Webhook ---
 app = FastAPI()
 application = Application.builder().token(TOKEN).build()
 
-# Handler Registration
 application.add_handler(CommandHandler("start", start_cmd))
 application.add_handler(CommandHandler("rate", rate_cmd))
 application.add_handler(CommandHandler("qr", qr_gen_cmd))
 application.add_handler(CommandHandler("water", water_cmd))
+application.add_handler(CommandHandler("mp3", mp3_cmd))
 application.add_handler(CommandHandler("pdf", pdf_start))
 application.add_handler(CommandHandler("done", pdf_done))
 application.add_handler(MessageHandler(filters.PHOTO, photo_handler))
-
-# Order matters: Specific patterns first, general URL last
 application.add_handler(MessageHandler(filters.Regex(r'^\/?\d+(?:\.\d+)?(?:@[\w_]+)?$'), exchange_handler))
 application.add_handler(MessageHandler(filters.Regex(r'^\/[a-zA-Z0-9_\-]+(?:@[\w_]+)?$'), khqr_handler))
 application.add_handler(MessageHandler(filters.Regex(GENERAL_URL_REGEX), auto_dl_wrapper))
@@ -293,12 +278,10 @@ async def webhook(request: Request):
     return {"status": "ok"}
 
 
+@app.get("/")
+def index(): return {"status": "active"}
+
+
 @app.get("/favicon.ico")
 @app.get("/favicon.png")
-async def favicon():
-    return Response(status_code=204)
-
-
-@app.get("/")
-def index():
-    return {"status": "active"}
+async def favicon(): return Response(status_code=204)

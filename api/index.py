@@ -75,16 +75,16 @@ async def start_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 
 async def process_media_download(update: Update, url: str, audio_only: bool = False):
-    """Universal downloader logic using yt-dlp with optimized YouTube support."""
+    """Universal downloader logic using yt-dlp with optimized quality selection for Vercel."""
     label = "audio" if audio_only else "media"
     status = await update.message.reply_text(f"⏳ Processing {label}... please wait.")
     file_path = None
     success = False
 
-    # Optimized yt-dlp options for YouTube + Vercel (No FFmpeg)
+    # Optimized yt-dlp options
     ydl_opts = {
         'outtmpl': '/tmp/%(title).50s.%(ext)s',
-        'max_filesize': 50 * 1024 * 1024,
+        'max_filesize': 50 * 1024 * 1024,  # 50MB Limit
         'quiet': True,
         'no_warnings': True,
         'nocheckcertificate': True,
@@ -92,14 +92,17 @@ async def process_media_download(update: Update, url: str, audio_only: bool = Fa
         'geo_bypass': True,
         'user_agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
         'referer': 'https://www.youtube.com/',
+        # 'cookiefile': 'cookies.txt', # Uncomment if you upload a cookies.txt to your repo
     }
 
     if audio_only:
-        # Prefer m4a as it's native and requires no merging
+        # Prefer m4a as it's native and requires no merging (No FFmpeg on Vercel)
         ydl_opts.update({'format': 'bestaudio[ext=m4a]/bestaudio/best'})
     else:
-        # Prioritize single-file mp4 to avoid merging requirements
-        ydl_opts.update({'format': 'best[ext=mp4]/best'})
+        # Quality Logic:
+        # 1. Try for best pre-merged MP4 (usually 720p, sometimes 1080p on some sites)
+        # 2. Stay under the 50MB Telegram limit
+        ydl_opts.update({'format': 'best[ext=mp4][height<=1080]/best[ext=mp4]/best'})
 
     try:
         def download_sync():
@@ -114,7 +117,8 @@ async def process_media_download(update: Update, url: str, audio_only: bool = Fa
             size_mb = os.path.getsize(file_path) / (1024 * 1024)
             if size_mb > 50:
                 os.remove(file_path)
-                return await status.edit_text(f"⚠️ {label.capitalize()} is {size_mb:.1f}MB. (Telegram Limit: 50MB)")
+                return await status.edit_text(
+                    f"⚠️ {label.capitalize()} is {size_mb:.1f}MB. (Vercel/Telegram Limit: 50MB)")
 
             with open(file_path, 'rb') as f:
                 if audio_only:
@@ -134,13 +138,13 @@ async def process_media_download(update: Update, url: str, audio_only: bool = Fa
         logger.error(f"DL Error: {e}")
         if not success:
             try:
-                # Specific error handling for YouTube's recent anti-bot measures
                 if "403" in str(e):
-                    await status.edit_text("❌ YouTube blocked this request (403 Forbidden). Try again later.")
-                elif "Sign in to confirm you're not a bot" in str(e):
-                    await status.edit_text("❌ YouTube anti-bot triggered. This link is currently unavailable.")
+                    await status.edit_text("❌ YouTube blocked (403). For high quality, a cookies.txt is often needed.")
+                elif "Sign in to confirm" in str(e):
+                    await status.edit_text("❌ Bot detected. Higher quality links often require a cookies.txt.")
                 else:
-                    await status.edit_text("❌ Failed. Media may be too large, private, or timed out on Vercel.")
+                    await status.edit_text(
+                        "❌ Failed. Note: Vercel cannot merge streams (No FFmpeg), so we are limited to pre-merged files.")
             except:
                 pass
     finally:

@@ -254,8 +254,8 @@ application.add_handler(MessageHandler(filters.PHOTO, photo_handler))
 # Handlers modified to support @bot_username mentions
 # 1. Exchange Handler (Numbers/Price)
 application.add_handler(MessageHandler(filters.Regex(r'^\/?\d+(?:\.\d+)?(?:@[\w_]+)?$'), exchange_handler))
-# 2. KHQR Handler (Slash commands for names)
-application.add_handler(MessageHandler(filters.Regex(r'^\/[a-zA-Z_\-]+(?:@[\w_]+)?$'), khqr_handler))
+# 2. KHQR Handler (Slash commands for names - now including numbers)
+application.add_handler(MessageHandler(filters.Regex(r'^\/[a-zA-Z0-9_\-]+(?:@[\w_]+)?$'), khqr_handler))
 # 3. Auto Video Download
 application.add_handler(MessageHandler(filters.Regex(SOCIAL_MEDIA_REGEX), auto_dl_wrapper))
 

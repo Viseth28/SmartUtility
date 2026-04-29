@@ -79,37 +79,46 @@ async def start_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
         "4️⃣ **QR Maker**: `/qr [text/link]` to create a new QR.\n"
         "5️⃣ **Water**: `/water` to pick someone for a refill.\n"
         "6️⃣ **Images to PDF**: `/pdf` to start, then `/done` to finish.\n"
-        "7️⃣ **Any Video/Photo**: Just paste the link! Supports 1000+ sites."
+        "7️⃣ **Any Video/Photo**: Just paste the link! Supports IG, TikTok, FB, etc."
     )
     await update.message.reply_text(welcome_text, parse_mode=ParseMode.MARKDOWN)
 
 
 async def process_video_download(update: Update, url: str):
-    """Universal downloader logic using yt-dlp."""
+    """Universal downloader logic using yt-dlp with improved Instagram photo support."""
     status = await update.message.reply_text("⏳ Detecting media... please wait.")
     file_path = None
     success = False
 
+    # Relaxed format for better image/diverse media support
     ydl_opts = {
-        'format': 'best[ext=mp4]/best',
+        'format': 'best',
         'outtmpl': '/tmp/%(title).50s.%(ext)s',
-        'max_filesize': 45 * 1024 * 1024,  # Vercel limit safety
+        'max_filesize': 45 * 1024 * 1024,
         'quiet': True,
         'no_warnings': True,
         'nocheckcertificate': True,
+        'user_agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36',
+        'referer': 'https://www.instagram.com/',
     }
 
     try:
         def download_sync():
             with yt_dlp.YoutubeDL(ydl_opts) as ydl:
+                # Use download=True to actually fetch the file
                 info = ydl.extract_info(url, download=True)
+
+                # Check if it's a playlist/multi-post (Instagram Carousel)
+                if 'entries' in info:
+                    # For Vercel/Simple Bot, we just take the first entry to avoid timeout
+                    info = info['entries'][0]
+
                 return ydl.prepare_filename(info), info.get('ext', '').lower()
 
         file_path, extension = await asyncio.get_event_loop().run_in_executor(None, download_sync)
 
         if file_path and os.path.exists(file_path):
             with open(file_path, 'rb') as f:
-                # Handle images vs videos
                 if extension in ['jpg', 'jpeg', 'png', 'webp']:
                     await update.message.reply_photo(photo=f, caption=f"📸 Done!\n🔗 {url}")
                 elif extension == 'gif':
@@ -122,10 +131,12 @@ async def process_video_download(update: Update, url: str):
     except Exception as e:
         logger.error(f"Universal DL Error for {url}: {e}")
         if not success:
-            # If it's just a regular link that isn't a video/photo, we don't want to spam errors.
-            # But since the user specifically requested "any supported", we'll notify them.
             try:
-                await status.edit_text("❌ Media not found or unsupported format/size (>45MB).")
+                # Common issue with IG is age-gate or login requirement
+                if "login" in str(e).lower():
+                    await status.edit_text("❌ This Instagram link requires login. Try a public post.")
+                else:
+                    await status.edit_text("❌ Media not found or unsupported format/size (>45MB).")
             except:
                 pass
     finally:

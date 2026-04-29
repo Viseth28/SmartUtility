@@ -18,7 +18,6 @@ from PIL import Image
 # 1. SETUP & CONFIGURATION
 load_dotenv()
 
-# Logging (Vercel uses Stream logs)
 logging.basicConfig(
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
     level=logging.INFO
@@ -31,7 +30,7 @@ TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
 http_client = httpx.AsyncClient(
     timeout=httpx.Timeout(15.0, connect=5.0),
     limits=httpx.Limits(max_connections=20, max_keepalive_connections=10),
-    headers={"User-Agent": "SmartUtilityBot/2.5"}
+    headers={"User-Agent": "SmartUtilityBot/2.7"}
 )
 
 # State Management
@@ -63,14 +62,14 @@ def get_khqr_path():
 # 3. BOT HANDLERS
 async def start_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
     welcome_text = (
-        "🤖 **SmartUtility v2.6 (Audio Update)**\n\n"
+        "🤖 **SmartUtility v2.7 (Stable & Fast)**\n\n"
         "1️⃣ **Currency**: Send any number to convert CNY.\n"
         "2️⃣ **Rates**: `/rate` for live exchange rates.\n"
         "3️⃣ **KHQR**: `/[name]` (e.g., `/viseth`) for QR.\n"
         "4️⃣ **QR Maker**: `/qr [text]` to create a new QR.\n"
-        "5️⃣ **MP3**: `/mp3 [link]` to download audio only.\n"
+        "5️⃣ **Audio**: `/mp3 [link]` to download audio only.\n"
         "6️⃣ **Images to PDF**: `/pdf` to start session.\n"
-        "7️⃣ **Video/Photo**: Just paste the link for auto-download!"
+        "7️⃣ **Auto-DL**: Just paste a link for Video/Photo!"
     )
     await update.message.reply_text(welcome_text, parse_mode=ParseMode.MARKDOWN)
 
@@ -93,27 +92,18 @@ async def process_media_download(update: Update, url: str, audio_only: bool = Fa
     }
 
     if audio_only:
-        ydl_opts.update({
-            'format': 'bestaudio/best',
-            'postprocessors': [{
-                'key': 'FFmpegExtractAudio',
-                'preferredcodec': 'mp3',
-                'preferredquality': '192',
-            }],
-        })
+        # Vercel doesn't have FFmpeg. We download best audio directly (m4a/webm)
+        # Telegram supports m4a perfectly as audio.
+        ydl_opts.update({'format': 'bestaudio[ext=m4a]/bestaudio/best'})
     else:
-        ydl_opts.update({'format': 'best'})
+        ydl_opts.update({'format': 'best[ext=mp4]/best'})
 
     try:
         def download_sync():
             with yt_dlp.YoutubeDL(ydl_opts) as ydl:
                 info = ydl.extract_info(url, download=True)
                 if 'entries' in info: info = info['entries'][0]
-                actual_path = ydl.prepare_filename(info)
-                # If converted to mp3, the extension in the path needs to be updated
-                if audio_only:
-                    actual_path = os.path.splitext(actual_path)[0] + ".mp3"
-                return actual_path, info.get('ext', '').lower()
+                return ydl.prepare_filename(info), info.get('ext', '').lower()
 
         file_path, ext = await asyncio.get_event_loop().run_in_executor(None, download_sync)
 
@@ -121,7 +111,7 @@ async def process_media_download(update: Update, url: str, audio_only: bool = Fa
             size_mb = os.path.getsize(file_path) / (1024 * 1024)
             if size_mb > 50:
                 os.remove(file_path)
-                return await status.edit_text(f"⚠️ {label.capitalize()} is {size_mb:.1f}MB. (Limit: 50MB)")
+                return await status.edit_text(f"⚠️ {label.capitalize()} is {size_mb:.1f}MB. (Telegram Limit: 50MB)")
 
             with open(file_path, 'rb') as f:
                 if audio_only:
@@ -131,12 +121,20 @@ async def process_media_download(update: Update, url: str, audio_only: bool = Fa
                 else:
                     await update.message.reply_video(video=f, caption=f"✅ Done!\n🔗 {url}")
 
+            # MARK SUCCESS BEFORE CLEANUP
             success = True
-            await status.delete()
+            try:
+                await status.delete()
+            except:
+                pass  # Already deleted or timed out
+
     except Exception as e:
         logger.error(f"DL Error: {e}")
         if not success:
-            await status.edit_text("❌ Failed. Media may be too large, private, or timed out.")
+            try:
+                await status.edit_text("❌ Failed. Media may be too large, private, or timed out on Vercel.")
+            except:
+                pass
     finally:
         if file_path and os.path.exists(file_path):
             try:
@@ -148,13 +146,12 @@ async def process_media_download(update: Update, url: str, audio_only: bool = Fa
 async def mp3_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
     url = " ".join(context.args)
     if not url:
-        # Fallback: check if the command was used as a reply to a link
         if update.message.reply_to_message and update.message.reply_to_message.text:
             links = re.findall(GENERAL_URL_REGEX, update.message.reply_to_message.text)
             if links: url = links[0]
 
     if not url:
-        return await update.message.reply_text("⚠️ Usage: `/mp3 [link]` or reply to a link with /mp3")
+        return await update.message.reply_text("⚠️ Usage: `/mp3 [link]`")
 
     await process_media_download(update, url, audio_only=True)
 
@@ -244,10 +241,15 @@ async def pdf_done(update: Update, context: ContextTypes.DEFAULT_TYPE):
     except:
         pass
     finally:
-        await status.delete()
+        try:
+            await status.delete()
+        except:
+            pass
 
 
 async def auto_dl_wrapper(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    # Only auto-dl if it's NOT a command message
+    if update.message.text.startswith('/'): return
     links = re.findall(GENERAL_URL_REGEX, update.message.text)
     if links: await process_media_download(update, links[0])
 

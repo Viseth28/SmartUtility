@@ -1,0 +1,8 @@
+python-telegram-bot
+fastapi
+httpx
+reportlab
+qrcode
+Pillow
+python-dotenv
+yt-dlp

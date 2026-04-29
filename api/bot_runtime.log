@@ -1,0 +1,820 @@
+2026-04-29 12:38:53,512 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getMe "HTTP/1.1 200 OK"
+2026-04-29 12:38:53,516 - telegram.ext.Application - INFO - Application started
+2026-04-29 12:38:53,721 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/deleteWebhook "HTTP/1.1 200 OK"
+2026-04-29 12:39:00,053 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 409 Conflict"
+2026-04-29 12:39:00,056 - telegram.ext.Updater - ERROR - Exception happened while polling for updates.
+Traceback (most recent call last):
+  File "C:\Users\USER\Documents\SmartUtility\.venv\Lib\site-packages\telegram\ext\_utils\networkloop.py", line 161, in network_retry_loop
+    await do_action()
+  File "C:\Users\USER\Documents\SmartUtility\.venv\Lib\site-packages\telegram\ext\_utils\networkloop.py", line 154, in do_action
+    action_cb_task.result()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\USER\Documents\SmartUtility\.venv\Lib\site-packages\telegram\ext\_updater.py", line 340, in polling_action_cb
+    updates = await self.bot.get_updates(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\USER\Documents\SmartUtility\.venv\Lib\site-packages\telegram\ext\_extbot.py", line 672, in get_updates
+    updates = await super().get_updates(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<9 lines>...
+    )
+    ^
+  File "C:\Users\USER\Documents\SmartUtility\.venv\Lib\site-packages\telegram\_bot.py", line 4865, in get_updates
+    await self._post(
+    ^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+    ),
+    ^
+  File "C:\Users\USER\Documents\SmartUtility\.venv\Lib\site-packages\telegram\_bot.py", line 704, in _post
+    return await self._do_post(
+           ^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\USER\Documents\SmartUtility\.venv\Lib\site-packages\telegram\ext\_extbot.py", line 370, in _do_post
+    return await super()._do_post(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\USER\Documents\SmartUtility\.venv\Lib\site-packages\telegram\_bot.py", line 733, in _do_post
+    result = await request.post(
+             ^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\USER\Documents\SmartUtility\.venv\Lib\site-packages\telegram\request\_baserequest.py", line 198, in post
+    result = await self._request_wrapper(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+    )
+    ^
+  File "C:\Users\USER\Documents\SmartUtility\.venv\Lib\site-packages\telegram\request\_baserequest.py", line 375, in _request_wrapper
+    raise exception
+telegram.error.Conflict: Conflict: terminated by other getUpdates request; make sure that only one bot instance is running
+2026-04-29 12:39:07,075 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 409 Conflict"
+2026-04-29 12:39:07,076 - telegram.ext.Updater - ERROR - Exception happened while polling for updates.
+Traceback (most recent call last):
+  File "C:\Users\USER\Documents\SmartUtility\.venv\Lib\site-packages\telegram\ext\_utils\networkloop.py", line 161, in network_retry_loop
+    await do_action()
+  File "C:\Users\USER\Documents\SmartUtility\.venv\Lib\site-packages\telegram\ext\_utils\networkloop.py", line 154, in do_action
+    action_cb_task.result()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\USER\Documents\SmartUtility\.venv\Lib\site-packages\telegram\ext\_updater.py", line 340, in polling_action_cb
+    updates = await self.bot.get_updates(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\USER\Documents\SmartUtility\.venv\Lib\site-packages\telegram\ext\_extbot.py", line 672, in get_updates
+    updates = await super().get_updates(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<9 lines>...
+    )
+    ^
+  File "C:\Users\USER\Documents\SmartUtility\.venv\Lib\site-packages\telegram\_bot.py", line 4865, in get_updates
+    await self._post(
+    ^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+    ),
+    ^
+  File "C:\Users\USER\Documents\SmartUtility\.venv\Lib\site-packages\telegram\_bot.py", line 704, in _post
+    return await self._do_post(
+           ^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\USER\Documents\SmartUtility\.venv\Lib\site-packages\telegram\ext\_extbot.py", line 370, in _do_post
+    return await super()._do_post(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\USER\Documents\SmartUtility\.venv\Lib\site-packages\telegram\_bot.py", line 733, in _do_post
+    result = await request.post(
+             ^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\USER\Documents\SmartUtility\.venv\Lib\site-packages\telegram\request\_baserequest.py", line 198, in post
+    result = await self._request_wrapper(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+    )
+    ^
+  File "C:\Users\USER\Documents\SmartUtility\.venv\Lib\site-packages\telegram\request\_baserequest.py", line 375, in _request_wrapper
+    raise exception
+telegram.error.Conflict: Conflict: terminated by other getUpdates request; make sure that only one bot instance is running
+2026-04-29 12:39:09,707 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:39:10,321 - httpx - INFO - HTTP Request: GET https://open.er-api.com/v6/latest/CNY "HTTP/1.1 200 OK"
+2026-04-29 12:39:11,119 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/sendMessage "HTTP/1.1 200 OK"
+2026-04-29 12:39:14,512 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 409 Conflict"
+2026-04-29 12:39:14,515 - telegram.ext.Updater - ERROR - Exception happened while polling for updates.
+Traceback (most recent call last):
+  File "C:\Users\USER\Documents\SmartUtility\.venv\Lib\site-packages\telegram\ext\_utils\networkloop.py", line 161, in network_retry_loop
+    await do_action()
+  File "C:\Users\USER\Documents\SmartUtility\.venv\Lib\site-packages\telegram\ext\_utils\networkloop.py", line 154, in do_action
+    action_cb_task.result()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\USER\Documents\SmartUtility\.venv\Lib\site-packages\telegram\ext\_updater.py", line 340, in polling_action_cb
+    updates = await self.bot.get_updates(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\USER\Documents\SmartUtility\.venv\Lib\site-packages\telegram\ext\_extbot.py", line 672, in get_updates
+    updates = await super().get_updates(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<9 lines>...
+    )
+    ^
+  File "C:\Users\USER\Documents\SmartUtility\.venv\Lib\site-packages\telegram\_bot.py", line 4865, in get_updates
+    await self._post(
+    ^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+    ),
+    ^
+  File "C:\Users\USER\Documents\SmartUtility\.venv\Lib\site-packages\telegram\_bot.py", line 704, in _post
+    return await self._do_post(
+           ^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\USER\Documents\SmartUtility\.venv\Lib\site-packages\telegram\ext\_extbot.py", line 370, in _do_post
+    return await super()._do_post(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\USER\Documents\SmartUtility\.venv\Lib\site-packages\telegram\_bot.py", line 733, in _do_post
+    result = await request.post(
+             ^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\USER\Documents\SmartUtility\.venv\Lib\site-packages\telegram\request\_baserequest.py", line 198, in post
+    result = await self._request_wrapper(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+    )
+    ^
+  File "C:\Users\USER\Documents\SmartUtility\.venv\Lib\site-packages\telegram\request\_baserequest.py", line 375, in _request_wrapper
+    raise exception
+telegram.error.Conflict: Conflict: terminated by other getUpdates request; make sure that only one bot instance is running
+2026-04-29 12:39:16,396 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:39:17,012 - httpx - INFO - HTTP Request: GET https://open.er-api.com/v6/latest/CNY "HTTP/1.1 200 OK"
+2026-04-29 12:39:17,834 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/sendMessage "HTTP/1.1 200 OK"
+2026-04-29 12:39:27,021 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:39:31,742 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:39:32,569 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/sendMessage "HTTP/1.1 200 OK"
+2026-04-29 12:39:35,967 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:39:36,369 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/sendMessage "HTTP/1.1 200 OK"
+2026-04-29 12:39:39,649 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:39:39,651 - telegram.ext.Application - INFO - Application is stopping. This might take a moment.
+2026-04-29 12:39:39,652 - telegram.ext.Application - INFO - Application.stop() complete
+2026-04-29 12:41:41,522 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getMe "HTTP/1.1 200 OK"
+2026-04-29 12:41:41,525 - telegram.ext.Application - INFO - Application started
+2026-04-29 12:41:41,730 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/deleteWebhook "HTTP/1.1 200 OK"
+2026-04-29 12:41:52,345 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:42:02,555 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:42:12,766 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:42:13,304 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:42:13,807 - httpx - INFO - HTTP Request: GET https://open.er-api.com/v6/latest/CNY "HTTP/1.1 200 OK"
+2026-04-29 12:42:14,669 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/sendMessage "HTTP/1.1 200 OK"
+2026-04-29 12:42:23,801 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:42:34,013 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:42:38,819 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:42:38,821 - telegram.ext.Application - INFO - Application is stopping. This might take a moment.
+2026-04-29 12:42:38,822 - telegram.ext.Application - INFO - Application.stop() complete
+2026-04-29 12:42:43,225 - SmartUtility - INFO - 🚀 SmartUtility is live on your PC!
+2026-04-29 12:42:43,864 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getMe "HTTP/1.1 200 OK"
+2026-04-29 12:42:43,869 - telegram.ext.Application - INFO - Application started
+2026-04-29 12:42:44,081 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/deleteWebhook "HTTP/1.1 200 OK"
+2026-04-29 12:42:48,880 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:42:49,245 - httpx - INFO - HTTP Request: GET https://open.er-api.com/v6/latest/CNY "HTTP/1.1 200 OK"
+2026-04-29 12:42:50,059 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/sendMessage "HTTP/1.1 200 OK"
+2026-04-29 12:42:59,250 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:43:06,503 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:43:06,504 - telegram.ext.Application - INFO - Application is stopping. This might take a moment.
+2026-04-29 12:43:06,504 - telegram.ext.Application - INFO - Application.stop() complete
+2026-04-29 12:43:09,964 - SmartUtility - INFO - 🚀 SmartUtility is live on your PC!
+2026-04-29 12:43:10,598 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getMe "HTTP/1.1 200 OK"
+2026-04-29 12:43:10,603 - telegram.ext.Application - INFO - Application started
+2026-04-29 12:43:10,813 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/deleteWebhook "HTTP/1.1 200 OK"
+2026-04-29 12:43:15,006 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:43:22,566 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:43:31,779 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:43:32,618 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/sendMessage "HTTP/1.1 200 OK"
+2026-04-29 12:43:41,993 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:43:52,207 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:44:02,415 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:44:12,622 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:44:22,837 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:44:33,046 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:44:43,684 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:44:49,407 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:44:49,410 - telegram.ext.Application - INFO - Application is stopping. This might take a moment.
+2026-04-29 12:44:49,411 - telegram.ext.Application - INFO - Application.stop() complete
+2026-04-29 12:44:50,363 - SmartUtility - INFO - 🚀 SmartUtility is live on your PC!
+2026-04-29 12:44:50,985 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getMe "HTTP/1.1 200 OK"
+2026-04-29 12:44:50,987 - telegram.ext.Application - INFO - Application started
+2026-04-29 12:44:51,191 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/deleteWebhook "HTTP/1.1 200 OK"
+2026-04-29 12:44:51,891 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:45:02,096 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:45:12,301 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:45:22,508 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:45:32,716 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:45:43,047 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:45:47,968 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:45:47,971 - telegram.ext.Application - INFO - Application is stopping. This might take a moment.
+2026-04-29 12:45:47,972 - telegram.ext.Application - INFO - Application.stop() complete
+2026-04-29 12:46:22,518 - SmartUtility - INFO - 🚀 SmartUtility is live on your PC!
+2026-04-29 12:46:23,228 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getMe "HTTP/1.1 200 OK"
+2026-04-29 12:46:23,231 - telegram.ext.Application - INFO - Application started
+2026-04-29 12:46:23,437 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/deleteWebhook "HTTP/1.1 200 OK"
+2026-04-29 12:46:26,799 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:46:27,222 - httpx - INFO - HTTP Request: GET https://open.er-api.com/v6/latest/CNY "HTTP/1.1 200 OK"
+2026-04-29 12:46:27,624 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/sendMessage "HTTP/1.1 200 OK"
+2026-04-29 12:46:37,167 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:46:47,384 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:46:51,232 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:46:51,234 - telegram.ext.Application - INFO - Application is stopping. This might take a moment.
+2026-04-29 12:46:51,234 - telegram.ext.Application - INFO - Application.stop() complete
+2026-04-29 12:46:52,196 - SmartUtility - INFO - 🚀 SmartUtility is live on your PC!
+2026-04-29 12:46:52,821 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getMe "HTTP/1.1 200 OK"
+2026-04-29 12:46:52,825 - telegram.ext.Application - INFO - Application started
+2026-04-29 12:46:53,035 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/deleteWebhook "HTTP/1.1 200 OK"
+2026-04-29 12:46:56,043 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:46:56,396 - httpx - INFO - HTTP Request: GET https://open.er-api.com/v6/latest/CNY "HTTP/1.1 200 OK"
+2026-04-29 12:46:56,792 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/sendMessage "HTTP/1.1 200 OK"
+2026-04-29 12:47:01,084 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:47:01,948 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/sendPhoto "HTTP/1.1 200 OK"
+2026-04-29 12:47:11,344 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:47:15,745 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:47:16,556 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/sendMessage "HTTP/1.1 200 OK"
+2026-04-29 12:47:19,501 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:47:19,895 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/sendMessage "HTTP/1.1 200 OK"
+2026-04-29 12:47:22,980 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:47:23,376 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/sendMessage "HTTP/1.1 200 OK"
+2026-04-29 12:47:25,205 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:47:25,594 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/sendMessage "HTTP/1.1 200 OK"
+2026-04-29 12:47:27,669 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:47:28,077 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/sendMessage "HTTP/1.1 200 OK"
+2026-04-29 12:47:37,879 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:47:48,083 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:47:58,291 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:48:07,686 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:48:07,687 - telegram.ext.Application - INFO - Application is stopping. This might take a moment.
+2026-04-29 12:48:07,688 - telegram.ext.Application - INFO - Application.stop() complete
+2026-04-29 12:48:22,527 - SmartUtility - INFO - 🚀 SmartUtility is live on your PC!
+2026-04-29 12:48:23,153 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getMe "HTTP/1.1 200 OK"
+2026-04-29 12:48:23,156 - telegram.ext.Application - INFO - Application started
+2026-04-29 12:48:23,357 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/deleteWebhook "HTTP/1.1 200 OK"
+2026-04-29 12:48:27,835 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:48:28,187 - httpx - INFO - HTTP Request: GET https://open.er-api.com/v6/latest/CNY "HTTP/1.1 200 OK"
+2026-04-29 12:48:28,570 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/sendMessage "HTTP/1.1 200 OK"
+2026-04-29 12:48:38,196 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:48:48,401 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:48:58,608 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:49:03,220 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:49:03,221 - telegram.ext.Application - INFO - Application is stopping. This might take a moment.
+2026-04-29 12:49:03,221 - telegram.ext.Application - INFO - Application.stop() complete
+2026-04-29 12:49:09,545 - SmartUtility - INFO - 🚀 SmartUtility is live on your PC!
+2026-04-29 12:49:10,180 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getMe "HTTP/1.1 200 OK"
+2026-04-29 12:49:10,184 - telegram.ext.Application - INFO - Application started
+2026-04-29 12:49:10,398 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/deleteWebhook "HTTP/1.1 200 OK"
+2026-04-29 12:49:11,487 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:49:11,899 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/sendMessage "HTTP/1.1 200 OK"
+2026-04-29 12:49:19,380 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:49:20,748 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getFile "HTTP/1.1 200 OK"
+2026-04-29 12:49:21,141 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/sendMessage "HTTP/1.1 200 OK"
+2026-04-29 12:49:21,492 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:49:21,651 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getFile "HTTP/1.1 200 OK"
+2026-04-29 12:49:22,047 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/sendMessage "HTTP/1.1 200 OK"
+2026-04-29 12:49:22,525 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getFile "HTTP/1.1 200 OK"
+2026-04-29 12:49:22,924 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/sendMessage "HTTP/1.1 200 OK"
+2026-04-29 12:49:23,329 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/sendMessage "HTTP/1.1 200 OK"
+2026-04-29 12:49:24,302 - httpx - INFO - HTTP Request: GET https://api.telegram.org/file/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/photos/file_82.jpg "HTTP/1.1 200 OK"
+2026-04-29 12:49:25,014 - httpx - INFO - HTTP Request: GET https://api.telegram.org/file/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/photos/file_83.jpg "HTTP/1.1 200 OK"
+2026-04-29 12:49:25,343 - httpx - INFO - HTTP Request: GET https://api.telegram.org/file/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/photos/file_84.jpg "HTTP/1.1 200 OK"
+2026-04-29 12:49:27,561 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/sendDocument "HTTP/1.1 200 OK"
+2026-04-29 12:49:27,936 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/deleteMessage "HTTP/1.1 200 OK"
+2026-04-29 12:49:31,700 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:49:41,909 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:49:52,121 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:50:02,333 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:50:12,534 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:50:22,744 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:50:32,957 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:50:43,166 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:50:53,376 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:51:03,586 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:51:13,791 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:52:36,849 - SmartUtility - INFO - 🚀 SmartUtility is live on your PC!
+2026-04-29 12:52:37,475 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getMe "HTTP/1.1 200 OK"
+2026-04-29 12:52:37,478 - telegram.ext.Application - INFO - Application started
+2026-04-29 12:52:37,689 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/deleteWebhook "HTTP/1.1 200 OK"
+2026-04-29 12:52:43,858 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:52:44,267 - httpx - INFO - HTTP Request: GET https://open.er-api.com/v6/latest/CNY "HTTP/1.1 200 OK"
+2026-04-29 12:52:45,123 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/sendMessage "HTTP/1.1 200 OK"
+2026-04-29 12:52:54,224 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:52:59,312 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:52:59,670 - httpx - INFO - HTTP Request: GET https://open.er-api.com/v6/latest/CNY "HTTP/1.1 200 OK"
+2026-04-29 12:53:00,472 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/sendMessage "HTTP/1.1 200 OK"
+2026-04-29 12:53:10,023 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:53:10,026 - telegram.ext.Application - INFO - Application is stopping. This might take a moment.
+2026-04-29 12:53:10,026 - telegram.ext.Application - INFO - Application.stop() complete
+2026-04-29 12:53:35,319 - SmartUtility - INFO - 🚀 SmartUtility is live on your PC!
+2026-04-29 12:53:35,948 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getMe "HTTP/1.1 200 OK"
+2026-04-29 12:53:35,949 - telegram.ext.Application - INFO - Application started
+2026-04-29 12:53:36,151 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/deleteWebhook "HTTP/1.1 200 OK"
+2026-04-29 12:53:37,275 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:53:37,633 - httpx - INFO - HTTP Request: GET https://open.er-api.com/v6/latest/CNY "HTTP/1.1 200 OK"
+2026-04-29 12:53:37,639 - telegram.ext.Application - ERROR - No error handlers are registered, logging exception.
+Traceback (most recent call last):
+  File "C:\Users\USER\Documents\SmartUtility\.venv\Lib\site-packages\telegram\ext\_application.py", line 1315, in process_update
+    await coroutine
+  File "C:\Users\USER\Documents\SmartUtility\.venv\Lib\site-packages\telegram\ext\_handlers\basehandler.py", line 159, in handle_update
+    return await self.callback(update, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Documents\SmartUtility\api\index.py", line 77, in rate_cmd
+    msg = f"📊 *Live Rates (1 CNY)*\n\n 🇺🇸: `{rates['$USD']:.4f}`\n 🇰🇭: `{rates['KHR']:,}`"
+                                              ~~~~~^^^^^^^^
+KeyError: '$USD'
+2026-04-29 12:53:40,395 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:53:40,750 - httpx - INFO - HTTP Request: GET https://open.er-api.com/v6/latest/CNY "HTTP/1.1 200 OK"
+2026-04-29 12:53:40,754 - telegram.ext.Application - ERROR - No error handlers are registered, logging exception.
+Traceback (most recent call last):
+  File "C:\Users\USER\Documents\SmartUtility\.venv\Lib\site-packages\telegram\ext\_application.py", line 1315, in process_update
+    await coroutine
+  File "C:\Users\USER\Documents\SmartUtility\.venv\Lib\site-packages\telegram\ext\_handlers\basehandler.py", line 159, in handle_update
+    return await self.callback(update, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Documents\SmartUtility\api\index.py", line 77, in rate_cmd
+    msg = f"📊 *Live Rates (1 CNY)*\n\n 🇺🇸: `{rates['$USD']:.4f}`\n 🇰🇭: `{rates['KHR']:,}`"
+                                              ~~~~~^^^^^^^^
+KeyError: '$USD'
+2026-04-29 12:53:43,814 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:53:43,817 - telegram.ext.Application - INFO - Application is stopping. This might take a moment.
+2026-04-29 12:53:43,818 - telegram.ext.Application - INFO - Application.stop() complete
+2026-04-29 12:54:36,149 - SmartUtility - INFO - 🚀 SmartUtility is live on your PC!
+2026-04-29 12:54:36,773 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getMe "HTTP/1.1 200 OK"
+2026-04-29 12:54:36,774 - telegram.ext.Application - INFO - Application started
+2026-04-29 12:54:36,982 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/deleteWebhook "HTTP/1.1 200 OK"
+2026-04-29 12:54:42,249 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:54:42,602 - httpx - INFO - HTTP Request: GET https://open.er-api.com/v6/latest/CNY "HTTP/1.1 200 OK"
+2026-04-29 12:54:42,606 - telegram.ext.Application - ERROR - No error handlers are registered, logging exception.
+Traceback (most recent call last):
+  File "C:\Users\USER\Documents\SmartUtility\.venv\Lib\site-packages\telegram\ext\_application.py", line 1315, in process_update
+    await coroutine
+  File "C:\Users\USER\Documents\SmartUtility\.venv\Lib\site-packages\telegram\ext\_handlers\basehandler.py", line 159, in handle_update
+    return await self.callback(update, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Documents\SmartUtility\api\index.py", line 77, in rate_cmd
+    msg = f"📊 *Live Rates (1 CNY)*\n\n 🇺🇸: `{rates ['USD']:.4f}`\n 🇰🇭: `{rates['KHR']:,$}`"
+                                                                         ^^^^^^^^^^^^^^^^^
+ValueError: Cannot specify ',' with '$'.
+2026-04-29 12:54:46,212 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:54:46,216 - telegram.ext.Application - INFO - Application is stopping. This might take a moment.
+2026-04-29 12:54:46,217 - telegram.ext.Application - INFO - Application.stop() complete
+2026-04-29 12:55:33,862 - SmartUtility - INFO - 🚀 SmartUtility is live on your PC!
+2026-04-29 12:55:34,554 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getMe "HTTP/1.1 200 OK"
+2026-04-29 12:55:34,559 - telegram.ext.Application - INFO - Application started
+2026-04-29 12:55:34,774 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/deleteWebhook "HTTP/1.1 200 OK"
+2026-04-29 12:55:37,202 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:55:37,568 - httpx - INFO - HTTP Request: GET https://open.er-api.com/v6/latest/CNY "HTTP/1.1 200 OK"
+2026-04-29 12:55:37,574 - telegram.ext.Application - ERROR - No error handlers are registered, logging exception.
+Traceback (most recent call last):
+  File "C:\Users\USER\Documents\SmartUtility\.venv\Lib\site-packages\telegram\ext\_application.py", line 1315, in process_update
+    await coroutine
+  File "C:\Users\USER\Documents\SmartUtility\.venv\Lib\site-packages\telegram\ext\_handlers\basehandler.py", line 159, in handle_update
+    return await self.callback(update, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Documents\SmartUtility\api\index.py", line 77, in rate_cmd
+    msg = f"📊 *Live Rates (1 CNY)*\n\n 🇺🇸 `{rates ['USD']:.4f}`\n 🇰🇭 `{rates['USD']:,$}`"
+                                                                       ^^^^^^^^^^^^^^^^^
+ValueError: Cannot specify ',' with '$'.
+2026-04-29 12:55:47,569 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:56:02,780 - SmartUtility - INFO - 🚀 SmartUtility is live on your PC!
+2026-04-29 12:56:03,412 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getMe "HTTP/1.1 200 OK"
+2026-04-29 12:56:03,416 - telegram.ext.Application - INFO - Application started
+2026-04-29 12:56:03,620 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/deleteWebhook "HTTP/1.1 200 OK"
+2026-04-29 12:56:07,272 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:56:07,628 - httpx - INFO - HTTP Request: GET https://open.er-api.com/v6/latest/CNY "HTTP/1.1 200 OK"
+2026-04-29 12:56:08,034 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/sendMessage "HTTP/1.1 200 OK"
+2026-04-29 12:56:17,635 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:56:27,841 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:56:33,401 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:56:33,402 - telegram.ext.Application - INFO - Application is stopping. This might take a moment.
+2026-04-29 12:56:33,402 - telegram.ext.Application - INFO - Application.stop() complete
+2026-04-29 12:56:34,356 - SmartUtility - INFO - 🚀 SmartUtility is live on your PC!
+2026-04-29 12:56:34,989 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getMe "HTTP/1.1 200 OK"
+2026-04-29 12:56:34,993 - telegram.ext.Application - INFO - Application started
+2026-04-29 12:56:35,207 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/deleteWebhook "HTTP/1.1 200 OK"
+2026-04-29 12:56:36,922 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:56:37,342 - httpx - INFO - HTTP Request: GET https://open.er-api.com/v6/latest/CNY "HTTP/1.1 200 OK"
+2026-04-29 12:56:37,348 - telegram.ext.Application - ERROR - No error handlers are registered, logging exception.
+Traceback (most recent call last):
+  File "C:\Users\USER\Documents\SmartUtility\.venv\Lib\site-packages\telegram\ext\_application.py", line 1315, in process_update
+    await coroutine
+  File "C:\Users\USER\Documents\SmartUtility\.venv\Lib\site-packages\telegram\ext\_handlers\basehandler.py", line 159, in handle_update
+    return await self.callback(update, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Documents\SmartUtility\api\index.py", line 77, in rate_cmd
+    msg = f"📊 *Live Rates (1 CNY)*\n\n 🇺🇸 `{rates ['*USD*']:.4f}`"
+                                             ~~~~~~^^^^^^^^^
+KeyError: '*USD*'
+2026-04-29 12:56:47,288 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:56:51,832 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:56:51,836 - telegram.ext.Application - INFO - Application is stopping. This might take a moment.
+2026-04-29 12:56:51,836 - telegram.ext.Application - INFO - Application.stop() complete
+2026-04-29 12:56:52,793 - SmartUtility - INFO - 🚀 SmartUtility is live on your PC!
+2026-04-29 12:56:53,447 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getMe "HTTP/1.1 200 OK"
+2026-04-29 12:56:53,449 - telegram.ext.Application - INFO - Application started
+2026-04-29 12:56:53,657 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/deleteWebhook "HTTP/1.1 200 OK"
+2026-04-29 12:56:54,708 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:56:55,059 - httpx - INFO - HTTP Request: GET https://open.er-api.com/v6/latest/CNY "HTTP/1.1 200 OK"
+2026-04-29 12:56:55,270 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/sendMessage "HTTP/1.1 400 Bad Request"
+2026-04-29 12:56:55,273 - telegram.ext.Application - ERROR - No error handlers are registered, logging exception.
+Traceback (most recent call last):
+  File "C:\Users\USER\Documents\SmartUtility\.venv\Lib\site-packages\telegram\ext\_application.py", line 1315, in process_update
+    await coroutine
+  File "C:\Users\USER\Documents\SmartUtility\.venv\Lib\site-packages\telegram\ext\_handlers\basehandler.py", line 159, in handle_update
+    return await self.callback(update, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Documents\SmartUtility\api\index.py", line 78, in rate_cmd
+    await update.message.reply_text(msg, parse_mode=ParseMode.MARKDOWN)
+  File "C:\Users\USER\Documents\SmartUtility\.venv\Lib\site-packages\telegram\_message.py", line 2106, in reply_text
+    return await self.get_bot().send_message(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<21 lines>...
+    )
+    ^
+  File "C:\Users\USER\Documents\SmartUtility\.venv\Lib\site-packages\telegram\ext\_extbot.py", line 3118, in send_message
+    return await super().send_message(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<23 lines>...
+    )
+    ^
+  File "C:\Users\USER\Documents\SmartUtility\.venv\Lib\site-packages\telegram\_bot.py", line 1123, in send_message
+    return await self._send_message(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<21 lines>...
+    )
+    ^
+  File "C:\Users\USER\Documents\SmartUtility\.venv\Lib\site-packages\telegram\ext\_extbot.py", line 630, in _send_message
+    result = await super()._send_message(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<23 lines>...
+    )
+    ^
+  File "C:\Users\USER\Documents\SmartUtility\.venv\Lib\site-packages\telegram\_bot.py", line 820, in _send_message
+    result = await self._post(
+             ^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+    )
+    ^
+  File "C:\Users\USER\Documents\SmartUtility\.venv\Lib\site-packages\telegram\_bot.py", line 704, in _post
+    return await self._do_post(
+           ^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\USER\Documents\SmartUtility\.venv\Lib\site-packages\telegram\ext\_extbot.py", line 370, in _do_post
+    return await super()._do_post(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\USER\Documents\SmartUtility\.venv\Lib\site-packages\telegram\_bot.py", line 733, in _do_post
+    result = await request.post(
+             ^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\USER\Documents\SmartUtility\.venv\Lib\site-packages\telegram\request\_baserequest.py", line 198, in post
+    result = await self._request_wrapper(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+    )
+    ^
+  File "C:\Users\USER\Documents\SmartUtility\.venv\Lib\site-packages\telegram\request\_baserequest.py", line 375, in _request_wrapper
+    raise exception
+telegram.error.BadRequest: Can't parse entities: can't find end of the entity starting at byte offset 46
+2026-04-29 12:57:00,263 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:57:00,267 - telegram.ext.Application - INFO - Application is stopping. This might take a moment.
+2026-04-29 12:57:00,267 - telegram.ext.Application - INFO - Application.stop() complete
+2026-04-29 12:58:20,922 - SmartUtility - INFO - 🚀 SmartUtility is live on your PC!
+2026-04-29 12:58:21,683 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getMe "HTTP/1.1 200 OK"
+2026-04-29 12:58:21,685 - telegram.ext.Application - INFO - Application started
+2026-04-29 12:58:21,915 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/deleteWebhook "HTTP/1.1 200 OK"
+2026-04-29 12:58:23,797 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:58:24,143 - httpx - INFO - HTTP Request: GET https://open.er-api.com/v6/latest/CNY "HTTP/1.1 200 OK"
+2026-04-29 12:58:24,533 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/sendMessage "HTTP/1.1 200 OK"
+2026-04-29 12:58:34,158 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:58:44,359 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:58:54,560 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:59:04,779 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:59:15,119 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:59:25,320 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:59:35,524 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:59:44,218 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 12:59:44,221 - telegram.ext.Application - INFO - Application is stopping. This might take a moment.
+2026-04-29 12:59:44,222 - telegram.ext.Application - INFO - Application.stop() complete
+2026-04-29 12:59:45,992 - SmartUtility - INFO - 🚀 SmartUtility is live on your PC!
+2026-04-29 12:59:46,624 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getMe "HTTP/1.1 200 OK"
+2026-04-29 12:59:46,628 - telegram.ext.Application - INFO - Application started
+2026-04-29 12:59:46,841 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/deleteWebhook "HTTP/1.1 200 OK"
+2026-04-29 12:59:57,495 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:00:07,992 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:00:12,317 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:00:12,318 - telegram.ext.Application - INFO - Application is stopping. This might take a moment.
+2026-04-29 13:00:12,318 - telegram.ext.Application - INFO - Application.stop() complete
+2026-04-29 13:00:13,371 - SmartUtility - INFO - 🚀 SmartUtility is live on your PC!
+2026-04-29 13:00:13,991 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getMe "HTTP/1.1 200 OK"
+2026-04-29 13:00:13,994 - telegram.ext.Application - INFO - Application started
+2026-04-29 13:00:14,197 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/deleteWebhook "HTTP/1.1 200 OK"
+2026-04-29 13:00:21,081 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:00:21,434 - httpx - INFO - HTTP Request: GET https://open.er-api.com/v6/latest/CNY "HTTP/1.1 200 OK"
+2026-04-29 13:00:22,259 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/sendMessage "HTTP/1.1 200 OK"
+2026-04-29 13:00:31,497 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:00:40,739 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:00:40,739 - telegram.ext.Application - INFO - Application is stopping. This might take a moment.
+2026-04-29 13:00:40,739 - telegram.ext.Application - INFO - Application.stop() complete
+2026-04-29 13:00:41,812 - SmartUtility - INFO - 🚀 SmartUtility is live on your PC!
+2026-04-29 13:00:42,441 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getMe "HTTP/1.1 200 OK"
+2026-04-29 13:00:42,446 - telegram.ext.Application - INFO - Application started
+2026-04-29 13:00:42,648 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/deleteWebhook "HTTP/1.1 200 OK"
+2026-04-29 13:00:45,989 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:00:46,347 - httpx - INFO - HTTP Request: GET https://open.er-api.com/v6/latest/CNY "HTTP/1.1 200 OK"
+2026-04-29 13:00:46,738 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/sendMessage "HTTP/1.1 200 OK"
+2026-04-29 13:00:56,359 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:01:02,314 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:01:02,318 - telegram.ext.Application - INFO - Application is stopping. This might take a moment.
+2026-04-29 13:01:02,318 - telegram.ext.Application - INFO - Application.stop() complete
+2026-04-29 13:01:03,360 - SmartUtility - INFO - 🚀 SmartUtility is live on your PC!
+2026-04-29 13:01:03,977 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getMe "HTTP/1.1 200 OK"
+2026-04-29 13:01:03,981 - telegram.ext.Application - INFO - Application started
+2026-04-29 13:01:04,190 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/deleteWebhook "HTTP/1.1 200 OK"
+2026-04-29 13:01:04,803 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:01:05,148 - httpx - INFO - HTTP Request: GET https://open.er-api.com/v6/latest/CNY "HTTP/1.1 200 OK"
+2026-04-29 13:01:05,597 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/sendMessage "HTTP/1.1 200 OK"
+2026-04-29 13:01:15,158 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:01:21,143 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:01:21,147 - telegram.ext.Application - INFO - Application is stopping. This might take a moment.
+2026-04-29 13:01:21,147 - telegram.ext.Application - INFO - Application.stop() complete
+2026-04-29 13:01:22,233 - SmartUtility - INFO - 🚀 SmartUtility is live on your PC!
+2026-04-29 13:01:22,847 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getMe "HTTP/1.1 200 OK"
+2026-04-29 13:01:22,849 - telegram.ext.Application - INFO - Application started
+2026-04-29 13:01:23,050 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/deleteWebhook "HTTP/1.1 200 OK"
+2026-04-29 13:01:23,925 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:01:24,275 - httpx - INFO - HTTP Request: GET https://open.er-api.com/v6/latest/CNY "HTTP/1.1 200 OK"
+2026-04-29 13:01:24,671 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/sendMessage "HTTP/1.1 200 OK"
+2026-04-29 13:01:34,293 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:01:43,854 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:01:43,855 - telegram.ext.Application - INFO - Application is stopping. This might take a moment.
+2026-04-29 13:01:43,855 - telegram.ext.Application - INFO - Application.stop() complete
+2026-04-29 13:01:44,921 - SmartUtility - INFO - 🚀 SmartUtility is live on your PC!
+2026-04-29 13:01:45,541 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getMe "HTTP/1.1 200 OK"
+2026-04-29 13:01:45,545 - telegram.ext.Application - INFO - Application started
+2026-04-29 13:01:45,748 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/deleteWebhook "HTTP/1.1 200 OK"
+2026-04-29 13:01:51,619 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:01:52,058 - httpx - INFO - HTTP Request: GET https://open.er-api.com/v6/latest/CNY "HTTP/1.1 200 OK"
+2026-04-29 13:01:52,874 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/sendMessage "HTTP/1.1 200 OK"
+2026-04-29 13:01:55,972 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:01:56,322 - httpx - INFO - HTTP Request: GET https://open.er-api.com/v6/latest/CNY "HTTP/1.1 200 OK"
+2026-04-29 13:01:56,733 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/sendMessage "HTTP/1.1 200 OK"
+2026-04-29 13:02:06,329 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:02:10,134 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:02:10,134 - telegram.ext.Application - INFO - Application is stopping. This might take a moment.
+2026-04-29 13:02:10,135 - telegram.ext.Application - INFO - Application.stop() complete
+2026-04-29 13:02:58,722 - SmartUtility - INFO - 🚀 SmartUtility is live on your PC!
+2026-04-29 13:02:59,363 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getMe "HTTP/1.1 200 OK"
+2026-04-29 13:02:59,367 - telegram.ext.Application - INFO - Application started
+2026-04-29 13:02:59,571 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/deleteWebhook "HTTP/1.1 200 OK"
+2026-04-29 13:03:08,269 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:03:08,638 - httpx - INFO - HTTP Request: GET https://open.er-api.com/v6/latest/CNY "HTTP/1.1 200 OK"
+2026-04-29 13:03:09,519 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/sendMessage "HTTP/1.1 200 OK"
+2026-04-29 13:03:18,637 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:03:28,847 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:03:39,065 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:03:49,289 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:03:59,506 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:04:09,729 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:04:19,939 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:04:30,151 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:04:35,828 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:04:35,830 - telegram.ext.Application - INFO - Application is stopping. This might take a moment.
+2026-04-29 13:04:35,830 - telegram.ext.Application - INFO - Application.stop() complete
+2026-04-29 13:04:36,977 - SmartUtility - INFO - 🚀 SmartUtility is live on your PC!
+2026-04-29 13:04:37,689 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getMe "HTTP/1.1 200 OK"
+2026-04-29 13:04:37,690 - telegram.ext.Application - INFO - Application started
+2026-04-29 13:04:37,899 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/deleteWebhook "HTTP/1.1 200 OK"
+2026-04-29 13:04:45,864 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:04:46,207 - httpx - INFO - HTTP Request: GET https://open.er-api.com/v6/latest/CNY "HTTP/1.1 200 OK"
+2026-04-29 13:04:47,060 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/sendMessage "HTTP/1.1 200 OK"
+2026-04-29 13:04:56,226 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:05:01,519 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:05:01,523 - telegram.ext.Application - INFO - Application is stopping. This might take a moment.
+2026-04-29 13:05:01,523 - telegram.ext.Application - INFO - Application.stop() complete
+2026-04-29 13:05:18,756 - SmartUtility - INFO - 🚀 SmartUtility is live on your PC!
+2026-04-29 13:05:19,404 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getMe "HTTP/1.1 200 OK"
+2026-04-29 13:05:19,407 - telegram.ext.Application - INFO - Application started
+2026-04-29 13:05:19,614 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/deleteWebhook "HTTP/1.1 200 OK"
+2026-04-29 13:05:21,706 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:05:22,087 - httpx - INFO - HTTP Request: GET https://open.er-api.com/v6/latest/CNY "HTTP/1.1 200 OK"
+2026-04-29 13:05:22,501 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/sendMessage "HTTP/1.1 200 OK"
+2026-04-29 13:05:32,072 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:05:42,279 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:05:48,669 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:05:48,672 - telegram.ext.Application - INFO - Application is stopping. This might take a moment.
+2026-04-29 13:05:48,673 - telegram.ext.Application - INFO - Application.stop() complete
+2026-04-29 13:05:49,807 - SmartUtility - INFO - 🚀 SmartUtility is live on your PC!
+2026-04-29 13:05:50,428 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getMe "HTTP/1.1 200 OK"
+2026-04-29 13:05:50,432 - telegram.ext.Application - INFO - Application started
+2026-04-29 13:05:50,635 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/deleteWebhook "HTTP/1.1 200 OK"
+2026-04-29 13:05:53,195 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:05:53,586 - httpx - INFO - HTTP Request: GET https://open.er-api.com/v6/latest/CNY "HTTP/1.1 200 OK"
+2026-04-29 13:05:54,056 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/sendMessage "HTTP/1.1 200 OK"
+2026-04-29 13:06:03,562 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:06:13,773 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:06:18,240 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:06:18,241 - telegram.ext.Application - INFO - Application is stopping. This might take a moment.
+2026-04-29 13:06:18,241 - telegram.ext.Application - INFO - Application.stop() complete
+2026-04-29 13:06:19,300 - SmartUtility - INFO - 🚀 SmartUtility is live on your PC!
+2026-04-29 13:06:19,917 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getMe "HTTP/1.1 200 OK"
+2026-04-29 13:06:19,918 - telegram.ext.Application - INFO - Application started
+2026-04-29 13:06:20,120 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/deleteWebhook "HTTP/1.1 200 OK"
+2026-04-29 13:06:22,654 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:06:23,087 - httpx - INFO - HTTP Request: GET https://open.er-api.com/v6/latest/CNY "HTTP/1.1 200 OK"
+2026-04-29 13:06:23,484 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/sendMessage "HTTP/1.1 200 OK"
+2026-04-29 13:06:33,025 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:06:43,237 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:06:51,063 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:06:51,063 - telegram.ext.Application - INFO - Application is stopping. This might take a moment.
+2026-04-29 13:06:51,063 - telegram.ext.Application - INFO - Application.stop() complete
+2026-04-29 13:06:52,156 - SmartUtility - INFO - 🚀 SmartUtility is live on your PC!
+2026-04-29 13:06:52,790 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getMe "HTTP/1.1 200 OK"
+2026-04-29 13:06:52,792 - telegram.ext.Application - INFO - Application started
+2026-04-29 13:06:53,002 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/deleteWebhook "HTTP/1.1 200 OK"
+2026-04-29 13:06:58,812 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:06:59,353 - httpx - INFO - HTTP Request: GET https://open.er-api.com/v6/latest/CNY "HTTP/1.1 200 OK"
+2026-04-29 13:07:00,313 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/sendMessage "HTTP/1.1 200 OK"
+2026-04-29 13:07:09,178 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:07:14,739 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:07:14,742 - telegram.ext.Application - INFO - Application is stopping. This might take a moment.
+2026-04-29 13:07:14,743 - telegram.ext.Application - INFO - Application.stop() complete
+2026-04-29 13:07:17,491 - SmartUtility - INFO - 🚀 SmartUtility is live on your PC!
+2026-04-29 13:07:18,134 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getMe "HTTP/1.1 200 OK"
+2026-04-29 13:07:18,139 - telegram.ext.Application - INFO - Application started
+2026-04-29 13:07:18,342 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/deleteWebhook "HTTP/1.1 200 OK"
+2026-04-29 13:07:19,955 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:07:20,475 - httpx - INFO - HTTP Request: GET https://open.er-api.com/v6/latest/CNY "HTTP/1.1 200 OK"
+2026-04-29 13:07:20,971 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/sendMessage "HTTP/1.1 200 OK"
+2026-04-29 13:07:30,320 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:07:40,526 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:07:50,748 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:08:00,954 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:08:07,244 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:08:07,245 - telegram.ext.Application - INFO - Application is stopping. This might take a moment.
+2026-04-29 13:08:07,245 - telegram.ext.Application - INFO - Application.stop() complete
+2026-04-29 13:08:08,352 - SmartUtility - INFO - 🚀 SmartUtility is live on your PC!
+2026-04-29 13:08:08,993 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getMe "HTTP/1.1 200 OK"
+2026-04-29 13:08:08,996 - telegram.ext.Application - INFO - Application started
+2026-04-29 13:08:09,207 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/deleteWebhook "HTTP/1.1 200 OK"
+2026-04-29 13:08:12,634 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:08:13,004 - httpx - INFO - HTTP Request: GET https://open.er-api.com/v6/latest/CNY "HTTP/1.1 200 OK"
+2026-04-29 13:08:13,431 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/sendMessage "HTTP/1.1 200 OK"
+2026-04-29 13:08:23,013 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:08:28,201 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:08:28,204 - telegram.ext.Application - INFO - Application is stopping. This might take a moment.
+2026-04-29 13:08:28,205 - telegram.ext.Application - INFO - Application.stop() complete
+2026-04-29 13:08:37,908 - SmartUtility - INFO - 🚀 SmartUtility is live on your PC!
+2026-04-29 13:08:38,585 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getMe "HTTP/1.1 200 OK"
+2026-04-29 13:08:38,587 - telegram.ext.Application - INFO - Application started
+2026-04-29 13:08:38,789 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/deleteWebhook "HTTP/1.1 200 OK"
+2026-04-29 13:08:49,415 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:08:59,630 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:09:07,318 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:09:17,541 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:09:27,753 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:09:37,963 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:09:48,176 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:09:58,390 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:10:08,601 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:10:19,066 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:10:29,276 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:10:39,487 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:10:49,706 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:10:59,923 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:11:09,917 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:11:09,918 - telegram.ext.Application - INFO - Application is stopping. This might take a moment.
+2026-04-29 13:11:09,919 - telegram.ext.Application - INFO - Application.stop() complete
+2026-04-29 13:11:12,058 - SmartUtility - INFO - 🚀 SmartUtility is live on your PC!
+2026-04-29 13:11:12,679 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getMe "HTTP/1.1 200 OK"
+2026-04-29 13:11:12,682 - telegram.ext.Application - INFO - Application started
+2026-04-29 13:11:12,885 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/deleteWebhook "HTTP/1.1 200 OK"
+2026-04-29 13:11:20,339 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:11:21,145 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/sendMessage "HTTP/1.1 200 OK"
+2026-04-29 13:11:30,553 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:11:31,296 - SmartUtility - ERROR - Download Error: Timed out
+2026-04-29 13:11:32,151 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/editMessageText "HTTP/1.1 200 OK"
+2026-04-29 13:11:40,762 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:11:50,973 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:12:01,187 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:12:11,413 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:12:21,633 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:12:23,968 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:12:24,886 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/sendMessage "HTTP/1.1 200 OK"
+2026-04-29 13:12:32,975 - SmartUtility - ERROR - Download Error: Timed out
+2026-04-29 13:12:33,861 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/editMessageText "HTTP/1.1 200 OK"
+2026-04-29 13:12:34,187 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:12:44,400 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:12:54,612 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:13:04,821 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:13:15,024 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:13:25,230 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:13:35,448 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:13:38,172 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:13:38,802 - httpx - INFO - HTTP Request: GET https://open.er-api.com/v6/latest/CNY "HTTP/1.1 200 OK"
+2026-04-29 13:13:39,614 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/sendMessage "HTTP/1.1 200 OK"
+2026-04-29 13:13:46,523 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:13:47,096 - httpx - INFO - HTTP Request: GET https://open.er-api.com/v6/latest/CNY "HTTP/1.1 200 OK"
+2026-04-29 13:13:48,018 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/sendMessage "HTTP/1.1 200 OK"
+2026-04-29 13:13:57,090 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:14:07,414 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:14:10,622 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:14:10,623 - telegram.ext.Application - INFO - Application is stopping. This might take a moment.
+2026-04-29 13:14:10,623 - telegram.ext.Application - INFO - Application.stop() complete
+2026-04-29 13:14:12,499 - SmartUtility - INFO - 🚀 SmartUtility is live on your PC!
+2026-04-29 13:14:13,109 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getMe "HTTP/1.1 200 OK"
+2026-04-29 13:14:13,110 - telegram.ext.Application - INFO - Application started
+2026-04-29 13:14:13,310 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/deleteWebhook "HTTP/1.1 200 OK"
+2026-04-29 13:14:21,566 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:14:22,426 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/sendMessage "HTTP/1.1 200 OK"
+2026-04-29 13:14:29,502 - SmartUtility - ERROR - Download Error: Timed out
+2026-04-29 13:14:30,307 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/editMessageText "HTTP/1.1 200 OK"
+2026-04-29 13:14:31,777 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:14:42,015 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:14:51,678 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:14:52,530 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/sendMessage "HTTP/1.1 200 OK"
+2026-04-29 13:15:01,827 - SmartUtility - ERROR - Download Error: Timed out
+2026-04-29 13:15:01,894 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:15:02,643 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/editMessageText "HTTP/1.1 200 OK"
+2026-04-29 13:15:12,098 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:15:22,306 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:15:32,516 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:15:42,723 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:15:52,939 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:16:03,184 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:16:13,391 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:16:15,320 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:16:16,232 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/sendMessage "HTTP/1.1 200 OK"
+2026-04-29 13:16:20,947 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/sendVideo "HTTP/1.1 200 OK"
+2026-04-29 13:16:21,404 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/deleteMessage "HTTP/1.1 200 OK"
+2026-04-29 13:16:25,532 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:16:35,737 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:16:45,940 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:16:56,147 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:17:04,670 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:17:04,673 - telegram.ext.Application - INFO - Application is stopping. This might take a moment.
+2026-04-29 13:17:04,674 - telegram.ext.Application - INFO - Application.stop() complete
+2026-04-29 13:17:08,458 - SmartUtility - INFO - 🚀 SmartUtility is live on your PC!
+2026-04-29 13:17:09,090 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getMe "HTTP/1.1 200 OK"
+2026-04-29 13:17:09,094 - telegram.ext.Application - INFO - Application started
+2026-04-29 13:17:09,303 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/deleteWebhook "HTTP/1.1 200 OK"
+2026-04-29 13:17:16,451 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:17:17,379 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/sendMessage "HTTP/1.1 200 OK"
+2026-04-29 13:17:26,684 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:17:32,553 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/sendVideo "HTTP/1.1 200 OK"
+2026-04-29 13:17:32,925 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/deleteMessage "HTTP/1.1 200 OK"
+2026-04-29 13:17:36,889 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:17:39,465 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:17:40,301 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/sendMessage "HTTP/1.1 200 OK"
+2026-04-29 13:17:49,776 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:17:53,258 - SmartUtility - ERROR - Download Error: Timed out
+2026-04-29 13:17:54,123 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/editMessageText "HTTP/1.1 200 OK"
+2026-04-29 13:17:59,988 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:18:10,203 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:18:20,413 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:18:30,628 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:18:41,078 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:18:47,245 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:18:47,246 - telegram.ext.Application - INFO - Application is stopping. This might take a moment.
+2026-04-29 13:18:47,246 - telegram.ext.Application - INFO - Application.stop() complete
+2026-04-29 13:19:44,063 - SmartUtility - INFO - 🚀 SmartUtility v2.0 is live on your PC!
+2026-04-29 13:19:44,709 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getMe "HTTP/1.1 200 OK"
+2026-04-29 13:19:44,711 - telegram.ext.Application - INFO - Application started
+2026-04-29 13:19:44,913 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/deleteWebhook "HTTP/1.1 200 OK"
+2026-04-29 13:19:55,536 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:20:01,989 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:20:02,921 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/sendMessage "HTTP/1.1 200 OK"
+2026-04-29 13:20:12,212 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:20:16,398 - SmartUtility - ERROR - Download Error for https://youtu.be/KB_9ONvd6SA?si=FckIdQW5SnVIOPdI: Timed out
+2026-04-29 13:20:17,250 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/editMessageText "HTTP/1.1 200 OK"
+2026-04-29 13:20:22,428 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:20:26,446 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8364240851:AAGs5TPBO-A8kZu5k-QNu9648PYrLLdptCg/getUpdates "HTTP/1.1 200 OK"
+2026-04-29 13:20:26,447 - telegram.ext.Application - INFO - Application is stopping. This might take a moment.
+2026-04-29 13:20:26,447 - telegram.ext.Application - INFO - Application.stop() complete

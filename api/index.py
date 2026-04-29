@@ -7,7 +7,7 @@ import random
 import yt_dlp
 import re
 from dotenv import load_dotenv
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, Response
 from telegram import Update
 from telegram.ext import Application, CommandHandler, MessageHandler, filters, ContextTypes
 from telegram.constants import ParseMode
@@ -18,7 +18,7 @@ from PIL import Image
 # 1. SETUP & CONFIGURATION
 load_dotenv()
 
-# Logging (Vercel uses Stream logs, so we removed FileHandler to avoid permission errors)
+# Logging (Vercel uses Stream logs)
 logging.basicConfig(
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
     level=logging.INFO
@@ -51,19 +51,23 @@ async def get_rates():
 
 
 def get_khqr_path():
+    """Vercel-specific pathing to find the KHQR folder."""
+    base_dir = os.getcwd()
     script_dir = os.path.dirname(os.path.abspath(__file__))
+
     paths = [
-        os.path.join(os.getcwd(), "KHQR"),
+        os.path.join(base_dir, "KHQR"),
         os.path.join(script_dir, "KHQR"),
         os.path.join(os.path.dirname(script_dir), "KHQR")
     ]
+
     for p in paths:
         if os.path.exists(p):
             return p
     return paths[0]
 
 
-# 3. BOT HANDLERS (Your customized logic)
+# 3. BOT HANDLERS
 async def start_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
     welcome_text = (
         "🤖 **SmartUtility v2.0 (Vercel Edition)**\n\n"
@@ -84,8 +88,8 @@ async def process_video_download(update: Update, url: str):
     success = False
     ydl_opts = {
         'format': 'best[ext=mp4]/best',
-        'outtmpl': '/tmp/%(title).50s.%(ext)s',  # Vercel requires writing to /tmp
-        'max_filesize': 45 * 1024 * 1024,  # Limit strictly for Vercel stability
+        'outtmpl': '/tmp/%(title).50s.%(ext)s',  # Write to /tmp for Vercel
+        'max_filesize': 45 * 1024 * 1024,  # Vercel limit
         'quiet': True,
         'no_warnings': True,
     }
@@ -107,7 +111,10 @@ async def process_video_download(update: Update, url: str):
             await status.edit_text("❌ Error: Video too large for Vercel or private.")
     finally:
         if file_path and os.path.exists(file_path):
-            os.remove(file_path)
+            try:
+                os.remove(file_path)
+            except:
+                pass
 
 
 async def rate_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
@@ -155,13 +162,13 @@ async def water_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
         f"🚰 លើកទឹកមួយ ប្រយ័ត្នខូចម៉ាស៊ីន *{winner_name}*",
         f"🌊 ស្រេកទឹកណាស់ *{winner_name}* លើកទឹកមួយមក!",
         f"🏃‍♂️💨 Admin ឃ្លានទឹក! *{winner_name}* ប្រញាប់លើកទឹកបន្តិចមក"
-        f"🥶ទំនេរជាងគេទៅលើកទឹកផង *{winner_name}*"
     ]
     await update.message.reply_text(random.choice(messages), parse_mode=ParseMode.MARKDOWN)
 
 
 async def exchange_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    text = update.message.text.replace('/', '')
+    # Strip username if called in groups (e.g., /22@botname -> 22)
+    text = update.message.text.split('@')[0].replace('/', '').strip()
     try:
         amount = float(text)
         rates = await get_rates()
@@ -177,7 +184,8 @@ async def exchange_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 
 async def khqr_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    name = update.message.text.replace('/', '').lower().strip()
+    # Strip username if called in groups (e.g., /pien@botname -> pien)
+    name = update.message.text.split('@')[0].replace('/', '').lower().strip()
     path = get_khqr_path()
     for ext in ['.jpg', '.png', '.jpeg']:
         temp = os.path.join(path, f"{name}{ext}")
@@ -223,6 +231,13 @@ async def pdf_done(update: Update, context: ContextTypes.DEFAULT_TYPE):
         await status.delete()
 
 
+async def auto_dl_wrapper(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    """Wrapper to handle async download logic correctly."""
+    links = re.findall(SOCIAL_MEDIA_REGEX, update.message.text)
+    if links:
+        await process_video_download(update, links[0])
+
+
 # --- FastAPI & Webhook Setup ---
 app = FastAPI()
 application = Application.builder().token(TOKEN).build()
@@ -235,13 +250,14 @@ application.add_handler(CommandHandler("water", water_cmd))
 application.add_handler(CommandHandler("pdf", pdf_start))
 application.add_handler(CommandHandler("done", pdf_done))
 application.add_handler(MessageHandler(filters.PHOTO, photo_handler))
-application.add_handler(MessageHandler(filters.Regex(r'^\/?\d+(\.\d+)?$'), exchange_handler))
-application.add_handler(MessageHandler(filters.Regex(SOCIAL_MEDIA_REGEX), lambda u, c: process_video_download(u,
-                                                                                                              re.findall(
-                                                                                                                  SOCIAL_MEDIA_REGEX,
-                                                                                                                  u.message.text)[
-                                                                                                                  0])))
-application.add_handler(MessageHandler(filters.Regex(r'^\/[a-zA-Z_\-]+$'), khqr_handler))
+
+# Handlers modified to support @bot_username mentions
+# 1. Exchange Handler (Numbers/Price)
+application.add_handler(MessageHandler(filters.Regex(r'^\/?\d+(?:\.\d+)?(?:@[\w_]+)?$'), exchange_handler))
+# 2. KHQR Handler (Slash commands for names)
+application.add_handler(MessageHandler(filters.Regex(r'^\/[a-zA-Z_\-]+(?:@[\w_]+)?$'), khqr_handler))
+# 3. Auto Video Download
+application.add_handler(MessageHandler(filters.Regex(SOCIAL_MEDIA_REGEX), auto_dl_wrapper))
 
 
 @app.post("/")
@@ -251,6 +267,13 @@ async def webhook(request: Request):
         update = Update.de_json(data, application.bot)
         await application.process_update(update)
     return {"status": "ok"}
+
+
+@app.get("/favicon.ico")
+@app.get("/favicon.png")
+async def favicon():
+    """Stop 404 logs for favicon requests."""
+    return Response(status_code=204)
 
 
 @app.get("/")

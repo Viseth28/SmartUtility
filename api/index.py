@@ -279,6 +279,7 @@ application.add_handler(MessageHandler(filters.Regex(TIKTOK_FB_REGEX), auto_dl_w
 
 
 @app.post("/")
+@app.post("/{full_path:path}")
 async def webhook(request: Request):
     data = await request.json()
     async with application:
@@ -287,10 +288,11 @@ async def webhook(request: Request):
     return {"status": "ok"}
 
 
-@app.get("/")
-def index(): return {"status": "active"}
-
-
 @app.get("/favicon.ico")
 @app.get("/favicon.png")
 async def favicon(): return Response(status_code=204)
+
+
+@app.get("/")
+@app.get("/{full_path:path}")
+def index(): return {"status": "active"}

@@ -206,14 +206,19 @@ async def wing_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
         caption=f"🏦 *Wing Bank — VISETH SOUS*\nTap the button to open Wing and pay:\n{WING_LINK}",
         parse_mode=ParseMode.MARKDOWN, reply_markup=keyboard)
 
+ACLEDA_LINK = "https://acledabank.com.kh/acleda?payment_data=luz4E3fq&key=khqr"
+
 async def acleda_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    # Real KHQR card image (ACLEDA has no payment deep link)
+    # Real KHQR card image + tappable ACLEDA pay button
     import base64
     buf = io.BytesIO(base64.b64decode(_image_b64('acleda_image', 'ACLEDA_IMAGE_B64')))
+    keyboard = InlineKeyboardMarkup([
+        [InlineKeyboardButton("🏦 Pay with ACLEDA Bank", url=ACLEDA_LINK)]
+    ])
     await update.message.reply_photo(
         photo=buf,
-        caption="🏦 *ACLEDA Bank — SOUS VISETH*\n067 *** 882 (៛ / $)",
-        parse_mode=ParseMode.MARKDOWN)
+        caption=f"🏦 *ACLEDA Bank — SOUS VISETH*\n067 *** 882 (៛ / $)\nTap the button to pay with ACLEDA:\n{ACLEDA_LINK}",
+        parse_mode=ParseMode.MARKDOWN, reply_markup=keyboard)
 
 ABA_LINK = "https://pay.ababank.com/oRF8/d86ntdbt"
 

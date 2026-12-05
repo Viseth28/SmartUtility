@@ -66,7 +66,7 @@ def get_khqr_path():
 async def start_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
     welcome_text = (
         "🤖 **SmartUtility v2.8 (TikTok & FB Edition)**\n\n"
-        "1️⃣ **Currency**: Send any number to convert CNY.\n"
+        "1️⃣ **Currency**: Send a number to convert CNY. Many numbers (e.g. 100 424 75) are summed first.\n"
         "2️⃣ **Rates**: `/rate` for live exchange rates.\n"
         "3️⃣ **KHQR**: `/[name]` (e.g., `/viseth`) for QR.\n"
         "4️⃣ **QR Maker**: `/qr [text]` to create a new QR.\n"
@@ -194,11 +194,22 @@ async def water_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
 async def exchange_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
     text = update.message.text.split('@')[0].replace('/', '').strip()
     try:
-        amount = float(text)
+        # Sum multiple amounts: split on space/comma/+, after removing
+        # thousand separators (1,000 -> 1000)
+        cleaned = re.sub(r'(\d),(\d{3}\b)', r'\1\2', text)
+        parts = [p for p in re.split(r'[\s,\+]+', cleaned) if p]
+        amounts = [float(p) for p in parts]
+        if not amounts: return
+        amount = sum(amounts)
         rates = await get_rates()
         if not rates: return
         usd, khr = amount * rates['USD'], amount * rates['KHR']
-        msg = (f"🇨🇳 {amount} *CNY* :\n🇺🇸 ${usd:.2f}\n🇰🇭 {khr:,.0f} ៛\n\n"
+        if len(amounts) > 1:
+            breakdown = " + ".join(f"{a:g}" for a in amounts)
+            head = f"🧮 {breakdown} = *{amount:g} CNY*\n"
+        else:
+            head = f"🇨🇳 {amount:g} *CNY* :\n"
+        msg = (head + f"🇺🇸 ${usd:.2f}\n🇰🇭 {khr:,.0f} ៛\n\n"
                f"+3% on PDD\n🇺🇸 ${(amount * 1.03) * rates['USD']:.2f}\n🇰🇭 {(amount * 1.03) * rates['KHR']:,.0f} ៛")
         await update.message.reply_text(msg, parse_mode=ParseMode.MARKDOWN)
     except:
@@ -273,7 +284,7 @@ application.add_handler(CommandHandler("mp3", mp3_cmd))
 application.add_handler(CommandHandler("pdf", pdf_start))
 application.add_handler(CommandHandler("done", pdf_done))
 application.add_handler(MessageHandler(filters.PHOTO, photo_handler))
-application.add_handler(MessageHandler(filters.Regex(r'^\/?\d+(?:\.\d+)?(?:@[\w_]+)?$'), exchange_handler))
+application.add_handler(MessageHandler(filters.Regex(r'^\/?\d[\d\s\.,\+]*(?:@[\w_]+)?$'), exchange_handler))
 application.add_handler(MessageHandler(filters.Regex(r'^\/[a-zA-Z0-9_\-]+(?:@[\w_]+)?$'), khqr_handler))
 application.add_handler(MessageHandler(filters.Regex(TIKTOK_FB_REGEX), auto_dl_wrapper))
 

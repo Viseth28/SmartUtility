@@ -182,13 +182,22 @@ async def qr_gen_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await status.delete()
 
 
+
+def _image_b64(mod_name, attr):
+    # Load a sibling *_image.py module by file path (Vercel-safe)
+    import importlib.util
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), mod_name + '.py')
+    spec = importlib.util.spec_from_file_location(mod_name, path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return getattr(mod, attr)
+
 WING_LINK = "https://wingmoney.app.link/glGsMPBfC8b"
 
 async def wing_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
     # Real KHQR card image + tappable deep-link button (opens Wing app directly)
     import base64
-    from wing_image import WING_IMAGE_B64
-    buf = io.BytesIO(base64.b64decode(WING_IMAGE_B64))
+    buf = io.BytesIO(base64.b64decode(_image_b64('wing_image', 'WING_IMAGE_B64')))
     keyboard = InlineKeyboardMarkup([
         [InlineKeyboardButton("🏦 Pay with Wing Bank", url=WING_LINK)]
     ])
@@ -200,8 +209,7 @@ async def wing_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
 async def acleda_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
     # Real KHQR card image (ACLEDA has no payment deep link)
     import base64
-    from acleda_image import ACLEDA_IMAGE_B64
-    buf = io.BytesIO(base64.b64decode(ACLEDA_IMAGE_B64))
+    buf = io.BytesIO(base64.b64decode(_image_b64('acleda_image', 'ACLEDA_IMAGE_B64')))
     await update.message.reply_photo(
         photo=buf,
         caption="🏦 *ACLEDA Bank — SOUS VISETH*\n067 *** 882 (៛ / $)",
@@ -210,8 +218,7 @@ async def acleda_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
 async def aba_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
     # Real KHQR card image
     import base64
-    from aba_image import ABA_IMAGE_B64
-    buf = io.BytesIO(base64.b64decode(ABA_IMAGE_B64))
+    buf = io.BytesIO(base64.b64decode(_image_b64('aba_image', 'ABA_IMAGE_B64')))
     await update.message.reply_photo(
         photo=buf,
         caption="🏦 *ABA Bank — VISETH SOUS*",
@@ -220,8 +227,7 @@ async def aba_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
 async def kb_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
     # Real KHQR card image
     import base64
-    from kb_image import KB_IMAGE_B64
-    buf = io.BytesIO(base64.b64decode(KB_IMAGE_B64))
+    buf = io.BytesIO(base64.b64decode(_image_b64('kb_image', 'KB_IMAGE_B64')))
     await update.message.reply_photo(
         photo=buf,
         caption="🏦 *KB Prasac — SOUS VISETH*",

@@ -215,14 +215,19 @@ async def acleda_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
         caption="🏦 *ACLEDA Bank — SOUS VISETH*\n067 *** 882 (៛ / $)",
         parse_mode=ParseMode.MARKDOWN)
 
+ABA_LINK = "https://pay.ababank.com/oRF8/d86ntdbt"
+
 async def aba_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    # Real KHQR card image
+    # Real KHQR card image + tappable ABA Pay button
     import base64
     buf = io.BytesIO(base64.b64decode(_image_b64('aba_image', 'ABA_IMAGE_B64')))
+    keyboard = InlineKeyboardMarkup([
+        [InlineKeyboardButton("🏦 Pay with ABA Bank", url=ABA_LINK)]
+    ])
     await update.message.reply_photo(
         photo=buf,
-        caption="🏦 *ABA Bank — VISETH SOUS*",
-        parse_mode=ParseMode.MARKDOWN)
+        caption=f"🏦 *ABA Bank — VISETH SOUS*\nTap the button to pay with ABA:\n{ABA_LINK}",
+        parse_mode=ParseMode.MARKDOWN, reply_markup=keyboard)
 
 async def kb_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
     # Real KHQR card image

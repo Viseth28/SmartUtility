@@ -8,7 +8,7 @@ import yt_dlp
 import re
 from dotenv import load_dotenv
 from fastapi import FastAPI, Request, Response
-from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
+from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup, BotCommand, MenuButtonCommands
 from telegram.ext import Application, CommandHandler, MessageHandler, filters, ContextTypes
 from telegram.constants import ParseMode
 from reportlab.pdfgen import canvas
@@ -338,9 +338,26 @@ async def auto_dl_wrapper(update: Update, context: ContextTypes.DEFAULT_TYPE):
     if links: await process_media_download(update, links[0])
 
 
+async def post_init(app_):
+    # Register the ☰ command menu button
+    await app_.bot.set_my_commands([
+        BotCommand("wing", "Wing Bank KHQR + pay link"),
+        BotCommand("aba", "ABA Bank KHQR + pay link"),
+        BotCommand("acleda", "ACLEDA Bank KHQR + pay link"),
+        BotCommand("kb", "KB Prasac KHQR + pay link"),
+        BotCommand("rate", "Live CNY exchange rates"),
+        BotCommand("qr", "Make a QR code from text"),
+        BotCommand("mp3", "Download audio from a link"),
+        BotCommand("pdf", "Start PDF mode (send photos)"),
+        BotCommand("done", "Finish PDF"),
+        BotCommand("water", "Random water payer"),
+        BotCommand("start", "Help / feature list"),
+    ])
+    await app_.bot.set_chat_menu_button(menu_button=MenuButtonCommands())
+
 # --- FastAPI & Webhook ---
 app = FastAPI()
-application = Application.builder().token(TOKEN).build()
+application = Application.builder().token(TOKEN).post_init(post_init).build()
 
 application.add_handler(CommandHandler("start", start_cmd))
 application.add_handler(CommandHandler("rate", rate_cmd))

@@ -229,14 +229,19 @@ async def aba_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
         caption=f"🏦 *ABA Bank — VISETH SOUS*\nTap the button to pay with ABA:\n{ABA_LINK}",
         parse_mode=ParseMode.MARKDOWN, reply_markup=keyboard)
 
+KB_LINK = "https://pay.kbprasacbank.com.kh/jmvy2sl"
+
 async def kb_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    # Real KHQR card image
+    # Real KHQR card image + tappable KB Prasac pay button
     import base64
     buf = io.BytesIO(base64.b64decode(_image_b64('kb_image', 'KB_IMAGE_B64')))
+    keyboard = InlineKeyboardMarkup([
+        [InlineKeyboardButton("🏦 Pay with KB Prasac", url=KB_LINK)]
+    ])
     await update.message.reply_photo(
         photo=buf,
-        caption="🏦 *KB Prasac — SOUS VISETH*",
-        parse_mode=ParseMode.MARKDOWN)
+        caption=f"🏦 *KB Prasac — SOUS VISETH*\nTap the button to pay with KB Prasac:\n{KB_LINK}",
+        parse_mode=ParseMode.MARKDOWN, reply_markup=keyboard)
 
 async def water_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
     path = get_khqr_path()
